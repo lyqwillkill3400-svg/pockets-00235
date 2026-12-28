@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>四周口袋 · 28 天生活费试算</title>
+<link rel="stylesheet" href="page.css">
+<script defer src="../input/month.js"></script><script defer src="budget.js"></script><script defer src="ui.js"></script>
+</head>
+<body>
+<header>
+ <div class="logo"><svg width="40" height="40" viewBox="0 0 44 44" role="img" aria-label="四个口袋">
+  <path d="M2 3h18v9l-9 7-9-7zM24 25h18v9l-9 7-9-7z" fill="#304cbe"/><path d="M24 3h18v9l-9 7-9-7zM2 25h18v9l-9 7-9-7z" fill="#ed774f"/>
+ </svg><span>四周口袋</span><small>POCKETS</small></div>
+ <nav aria-label="试算操作"><a class="mobile-jump" href="#account">调整预算</a><button id="restart" type="button"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M3 9a7 7 0 1 1 2 6M3 4v5h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>还原示例</button></nav>
+</header>
+<main>
+ <section id="overview" class="overview" aria-label="预算总览">
+  <div class="headline"><div><p class="kicker">2027 年 2 月 · 28 天</p><h1>这四周，怎么分？</h1></div>
+  <span class="sample" id="mode">示例试算</span></div>
+  <div class="summary" id="sum">
+   <img class="ornament" src="../input/pouch.svg" alt=""><div><p id="sumLabel">四周可分配</p><div id="net" class="currency"></div></div>
+   <p class="info" id="forecast"></p>
+   <div role="img" aria-label="当前资金构成" id="bar"><b></b><b></b><b></b></div>
+   <ul id="parts"><li>固定支出 <strong id="fixed"></strong></li><li>预留 <strong id="kept"></strong></li><li>生活费 <strong id="free"></strong></li></ul>
+  </div>
+  <div class="weektitle"><h2>每周生活费</h2><span id="lockCount">4 周自动平分</span></div>
+  <div id="pockets" class="pockets"></div>
+  <div class="diagnosis" id="result" role="status" aria-live="polite" aria-atomic="true"></div>
+  <section class="balance" aria-label="收支复核"><div class="weektitle"><h2>核对到分</h2><span>单位为人民币</span></div><div id="formula"></div></section>
+ </section>
+ <aside aria-labelledby="inputsLabel">
+  <div class="input-title"><h2 id="inputsLabel">调整预算</h2><a class="mobile-jump" href="#overview">看分配结果 ↑</a></div>
+  <form id="plan" novalidate>
+   <label class="field" for="account">期初可用余额</label>
+   <div class="entry"><span>¥</span><input name="account" id="account" inputmode="decimal" autocomplete="off" aria-describedby="issue"></div>
+   <label class="field" for="reserve">本月想留的钱</label>
+   <div class="entry"><span>¥</span><input name="reserve" id="reserve" inputmode="decimal" autocomplete="off" aria-describedby="issue"></div>
+   <div class="submit-row"><button id="apply" type="submit">更新预算</button><button type="button" id="discard" hidden>撤销更改</button></div><p id="issue" role="alert"></p><p id="applied" role="status"></p>
+  </form>
+  <section class="bills"><div class="subtotal"><h3>固定支出</h3><strong id="cost-total"></strong></div><ul id="cost"></ul></section>
+  <div class="projection"><label for="inc"><input type="checkbox" id="inc"><span>假设押金已退回</span></label><strong id="credit"></strong><p><span id="deposit-name"></span>尚未到账，仅在试算时计入。</p></div>
+  <p class="note">使用模拟数据，关闭或刷新即还原。请勿填入真实账户信息。</p>
+ </aside>
+</main>
+<dialog id="lockBox" aria-labelledby="lockTitle" aria-describedby="explain">
+ <form id="adjust" novalidate>
+  <h2 id="lockTitle">固定生活费</h2>
+  <p id="explain">填 0 也会固定本周。余款由其他未固定的周平分。</p>
+  <label for="desired" class="field">本周金额</label>
+  <div class="entry"><span>¥</span><input type="text" inputmode="decimal" autocomplete="off" id="desired" aria-describedby="problem afterLock"></div>
+  <p role="alert" id="problem"></p><p id="afterLock" role="status" aria-live="polite"></p>
+  <div class="actions"><button type="button" id="cancel">取消</button><button type="submit" id="confirm">固定本周</button></div>
+ </form>
+</dialog>
+<footer><p>四周口袋 · 28 天生活费试算</p><span>不连接金融服务</span></footer>
+</body>
+</html>
