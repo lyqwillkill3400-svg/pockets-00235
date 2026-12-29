@@ -1,0 +1,88 @@
+{
+  "source": "intro",
+  "controls": {
+    "up": 1,
+    "left": 2,
+    "down": 4,
+    "right": 8,
+    "fire": 16,
+    "transfer": 32
+  },
+  "inputs": [],
+  "summary": {
+    "tick": 0,
+    "result": "",
+    "reason": "",
+    "remaining": 5400,
+    "arrived": 0,
+    "lost": 0,
+    "hull": 8,
+    "power": 100,
+    "kills": 0,
+    "ships": [
+      [
+        "A",
+        "sea",
+        5,
+        4
+      ],
+      [
+        "B",
+        "sea",
+        5,
+        2
+      ],
+      [
+        "C",
+        "sea",
+        5,
+        4
+      ]
+    ]
+  },
+  "scores": [
+    {
+      "id": "R1",
+      "title": "提前瞄准",
+      "rule": "弹道相对目标开火位置偏移超过合并半径，仍命中朝弹道移动的该艇。",
+      "score": 0,
+      "at": null,
+      "evidence": null
+    },
+    {
+      "id": "R2",
+      "title": "利用航标",
+      "rule": "敌弹先撞标。保持撞标时船位不变，按剩余寿命沿原射线再走至多 75 步会穿过己方。",
+      "score": 0,
+      "at": null,
+      "evidence": null
+    },
+    {
+      "id": "R3a",
+      "title": "断火回充",
+      "rule": "至少开火 1 次，随后停火且不输电，观察电量上升。",
+      "score": 0,
+      "at": null,
+      "evidence": null
+    },
+    {
+      "id": "R3b",
+      "title": "近距补盾",
+      "rule": "进入 114 范围，给受损货艇成功补盾一次。",
+      "score": 0,
+      "at": null,
+      "evidence": null
+    },
+    {
+      "id": "R4",
+      "title": "守住两船",
+      "rule": "有两艘货艇抵达出口，艇体耐久大于 0，航窗未关闭。",
+      "score": 0,
+      "at": null,
+      "evidence": null
+    }
+  ],
+  "events": [],
+  "interruptions": [],
+  "comparison": null
+}

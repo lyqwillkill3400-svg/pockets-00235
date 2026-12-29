@@ -1,0 +1,1920 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="color-scheme" content="dark"><title>护航到天亮 · First Light</title>
+<style>*{box-sizing:border-box}
+:root{--mint:#86f7d3;--dim:#a2b9c7;--sky:#8bd5ff;--panel:#10222f;--line:#263e4d;--mono:Consolas,"SFMono-Regular",monospace}
+[hidden]{display:none!important}
+body{margin:0;color:#ecf8ff;background:radial-gradient(85% 115% at 59% 12%,#11304080,transparent 80%),#070f18;font:15px/1.55 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;min-height:100svh}
+main{width:min(96vw,1700px,calc((100svh - 200px)*16/9));min-width:min(96vw,840px);margin:auto;padding:10px 0 8px}
+main.intro{width:min(96vw,1700px,calc((100svh - 126px)*16/9))}
+main.review{width:min(96vw,1700px,calc((100svh - 264px)*16/9))}
+header,nav,.brand,.mode,.actions,.playrow,.sheetTop,footer,.dash,#ships,.kicker,.meter>div,button,.itemline{display:flex;align-items:center}
+header{min-height:60px;padding:0 0 10px;gap:25px}
+.brand{gap:11px;line-height:1.25;flex-shrink:0}
+.brand svg,.mode,.kicker,.goal strong,#power,.primary kbd{color:var(--mint)}
+.brand b{font-size:19px;letter-spacing:2px}.brand small{display:block;font:bold 10px/1.2 var(--mono);letter-spacing:3.7px;color:#92b5be;margin-top:3px}
+.mode{padding-left:23px;border-left:1px solid var(--line);gap:9px;font-size:13px}
+.mode i{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 11px currentColor}
+nav{margin-left:auto;gap:9px}
+button{justify-content:center;border:1px solid #335164;border-radius:9px;background:#102330;color:#e3f2f7;line-height:1.25;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:9px 16px;min-height:36px;gap:8px;white-space:nowrap;transition:background .16s,transform .16s}
+button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+button:hover{background:#224152;color:#fff;border-color:#6ea2b8}button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible{outline:3px solid #ffd380;outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+.stage{width:100%;position:relative;aspect-ratio:16/9;background:#082332;overflow:hidden;border-radius:17px;box-shadow:0 0 0 1px #294658,0 18px 52px #0106124d;isolation:isolate;container-type:inline-size;user-select:none}
+canvas,.curtain,#issue{position:absolute;inset:0;width:100%;height:100%;display:block}
+#overlay,#readout{pointer-events:none}
+.live{cursor:none;touch-action:none}
+.curtain{display:flex;align-items:center;background:linear-gradient(90deg,#05131eec 0%,#051625dc 22%,#061a2690 40%,#08182809 70%)}
+.copy{padding-left:6.25%;max-width:75%}
+.kicker{font-weight:650;font-size:max(13px,1.14cqw);letter-spacing:.19em;gap:.8em}
+.kicker span{width:2.2em;height:2px;background:currentColor}
+h1,.copy h2{font-size:6.35cqw;font-weight:900;letter-spacing:.044em;margin:1.1cqw 0 .32cqw;line-height:1.18;color:#f7fbf8;text-shadow:0 6px 32px #0007}
+.sub{font:600 1.13cqw/1.4 var(--mono);letter-spacing:.59em;color:#9dd7d8}
+.copy p{font-size:clamp(14px,1.4cqw,24px);line-height:1.85;color:#ccdde4;margin:3.15cqw 0 2.6cqw;text-wrap:pretty}
+.copy p b{color:#fff2b4}
+.copy .fine{margin:1.3cqw 0 0;color:#9bb7c2;font-size:max(12px,1.03cqw);letter-spacing:.05em}
+.primary{background:var(--mint);border-color:#abffe4;color:#062627;border-radius:10px;gap:2.8cqw;box-shadow:0 5px 32px #4effc423}
+.copy button{min-height:46px;font-size:clamp(15px,1.5cqw,23px);letter-spacing:.04em;padding:1.1cqw 2cqw}
+.primary:hover{color:#081d23;background:#bdffe8;box-shadow:0 4px 30px #6dffd544}
+.primary kbd{font-size:.78em;color:#0d4942;background:#4edeb1;border:1px solid #24725b44}
+.actions{gap:10px;flex-wrap:wrap}
+#hold{background:linear-gradient(90deg,#051320f5,#051320b5 50%,#04203166);backdrop-filter:blur(2px)}
+#hold p{white-space:pre-line;margin:1.4cqw 0 2.5cqw}
+.copy h2{font-size:4.65cqw}
+#issue{background:#091827f2;padding:6%;font-size:18px;white-space:pre-line;overflow:auto}
+#readout{position:absolute;inset:1.6% 1%;display:flex;align-items:start;justify-content:space-between;gap:1em;color:#daeaf2;font-size:clamp(12px,1.1cqw,18px)}
+#readout>div{background:#051725de;padding:.38em .9em;border:1px solid #b2f8fa30;box-shadow:0 3px 15px #05152555;border-radius:9px}
+#readout strong,#time{font:700 1.28em var(--mono);margin-left:.5em;color:var(--mint)}
+#fallen{color:#ffada2;font-weight:600}
+#time{margin:0 .5em 0 0;color:#fff5cf}
+#banner{color:#f5f9ea;text-align:center}#banner:empty{visibility:hidden}
+#readout.low #banner{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);white-space:nowrap}
+#readout.right .clock,#readout.left .goal{opacity:.3}
+.dash,#transport{background:#0f212ede;border-radius:13px;padding:12px 19px;border:1px solid var(--line);margin-top:12px;gap:2%;position:relative}
+.meter{width:21%}.hull{width:13%}
+.meter b{font-size:14px;color:#c9dce4}
+.meter output{font:700 16px var(--mono);margin-left:.65em}
+#powerHint{margin-left:auto;color:#b1cad4;font-size:12px}
+.segments{gap:3px;margin:7px 0 3px}
+.segments i{height:10px;border-radius:2px;background:#314a5a;flex:1}
+.segments i.on{background:var(--mint)}.hull i.on{background:#f9eac2}
+#ships{flex:1;justify-content:space-between;gap:3%}
+.cargo{flex:1;border-left:1px solid #335061;padding-left:4%}
+.itemline{gap:7px;font-weight:650;line-height:1.35;white-space:nowrap}
+.itemline b{color:var(--c);font-family:var(--mono)}
+.itemline small{margin-left:auto;color:#bdd3df;font-weight:400;font-size:12px}
+.shields{display:flex;gap:4px;margin:8px 0 2px}
+.shields span{height:8px;flex:1;background:#314b59;border-radius:4px}.shields span.on{background:var(--c)}
+.warn{color:#ffab8f!important}.safe{color:var(--mint)!important}
+footer{padding-top:13px;justify-content:center;gap:clamp(10px,2.3vw,48px);font-size:13px;color:#acc4d0;flex-wrap:wrap;position:relative}
+kbd{font:600 13px/1.3 var(--mono);display:inline-block;border:1px solid #314755;border-radius:5px;background:#172733;color:#d4e5ec;padding:2px 6px;margin-right:3px}
+.playrow{gap:9px;flex-wrap:wrap}
+#transport{padding:9px 14px;margin-top:10px}
+#transport button{min-height:30px;padding:4px 10px;font-size:13px}
+#transportNote{font:13px/1.65 var(--mono);color:#b2d0dd;margin-top:5px;overflow-wrap:anywhere}
+#seek{flex:1;accent-color:var(--mint);min-width:96px}
+#tick{font:600 14px var(--mono);color:var(--mint)}
+main.review .dash{margin-top:8px}
+main.review footer{display:none}
+dialog{color:#ecf6f9;background:#0b1b27;border:1px solid #355163;width:min(940px,95vw);max-height:88svh;padding:0;border-radius:18px;box-shadow:0 22px 80px #02060c99}
+dialog::backdrop{background:#020a11ba;backdrop-filter:blur(4px)}
+.sheetTop{position:sticky;top:0;padding:14px 25px;justify-content:space-between;background:#102634;border-bottom:1px solid var(--line);z-index:5}
+.sheetTop h2{font-size:20px;margin:0;color:#f4fcfa}
+#contents{padding:0 26px 24px;line-height:1.75}
+#contents h3{font-size:16px;color:var(--mint);margin:20px 0 5px}
+#contents p{margin:6px 0 11px;color:#c2d5df}
+#contents .actions{margin-top:15px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:#98b9cb}td:first-child{font-weight:650;color:#f3f8f9;min-width:72px}
+details{margin-top:10px;padding:8px 14px;border-radius:10px;background:#112734}
+summary{cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 var(--mono);color:#b3d4df}
+@media(max-height:780px) and (min-width:900px){
+ main{padding-top:4px;width:min(96vw,calc((100svh - 167px)*16/9))}header{min-height:50px;padding:5px 0 8px}.dash{padding:8px 14px;margin-top:8px}footer{padding-top:8px}main.review{width:min(96vw,calc((100svh - 218px)*16/9))}main.intro{width:min(96vw,calc((100svh - 102px)*16/9))}
+}
+@media(max-width:960px){
+ main{min-width:96vw}.mode{display:none}.dash{padding:10px;gap:1%}.itemline,.meter b,.meter output{font-size:13px}#powerHint{display:none}.cargo{padding-left:2%}nav{gap:5px}button{padding:8px 10px}
+}
+@media(max-width:700px){
+ .brand b{font-size:14px}.brand svg{width:26px}.brand small{font-size:8px;letter-spacing:2px}header{gap:6px}.brand{gap:6px}nav button{padding:6px;font-size:12px}nav svg{display:none}
+ .copy{max-width:94%}.copy p{font-size:12px;line-height:1.55;margin:1.4cqw 0}.copy .fine,.sub{display:none}.copy button{font-size:12px;min-height:30px}.kicker{font-size:10px}
+ .dash{flex-wrap:wrap;gap:8px}.meter{width:48%}#ships{flex-basis:100%}.cargo{border-left:0;padding-left:0}#contents{padding:0 12px 12px}.sheetTop{padding:12px}td,th{font-size:12px;padding:6px 3px}footer{gap:8px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}</style></head>
+<body>
+<main>
+<header>
+ <div class="brand">
+  <svg width="40" height="40" viewBox="0 0 42 42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5">
+    <path d="M21 3 39 13V29L21 39 3 29V13Z"/><path d="m10 23 11-12 11 12-11-5z" fill="currentColor"/><path d="m12 28 9-4 9 4"/>
+  </svg>
+  <div><b>护航到天亮</b><small>FIRST LIGHT</small></div>
+ </div>
+ <div id="stateLabel" class="mode"><i></i><span id="stateText">航前准备</span></div>
+ <nav aria-label="任务工具">
+  <button id="manual"><svg viewBox="0 0 20 20"><path d="M3 3h5l2 2 2-2h5v13h-5l-2 1-2-1H3ZM10 5v12"/></svg>指南</button>
+  <button id="checks"><svg viewBox="0 0 20 20"><path d="M10 2 17 5v5q0 5-7 8-7-3-7-8V5Z"/><path d="m6.7 10 2.1 2.1 4.3-4.4"/></svg>校验</button>
+  <button id="tapes"><svg viewBox="0 0 20 20"><path d="M4 6A7 7 0 1 1 3 12M3 2v5h5"/><path d="m9 8 4 2-4 2Z"/></svg>回放</button>
+  <button id="pause" hidden>暂停</button>
+ </nav>
+</header>
+<section class="stage" id="stage" aria-label="俯视航道">
+ <canvas id="ocean" width="1280" height="720" aria-label="Three.js 正交海面"></canvas>
+ <canvas id="overlay" width="1280" height="720" aria-label="航线、瞄准与战况"></canvas>
+ <div id="readout" hidden>
+   <div class="goal">离港 <strong id="goal">0 / 2</strong> <span id="fallen"></span></div>
+   <div id="banner"></div>
+   <div class="clock"><b id="time">01:30</b><span id="alarm">航窗</span></div>
+ </div>
+ <div id="welcome" class="curtain">
+  <div class="copy">
+    <div class="kicker"><span></span> 潮汐港　/　逆向通航</div>
+    <h1>护航到天亮</h1>
+    <div class="sub">F I R S T　L I G H T</div>
+    <p>天亮之前，带至少 <b>2 艘货艇</b> 穿过封锁。<br>贴近友艇为它补盾，或把电量留给下一枪。</p>
+    <button class="primary" id="start">开始护航 <kbd>Enter ↵</kbd></button>
+    <p class="fine">单人任务　 /　键盘与鼠标　 /　90 秒</p>
+  </div>
+ </div>
+ <div id="hold" class="curtain" hidden>
+  <div class="copy">
+   <div class="kicker" id="holdType"></div>
+   <h2 id="holdTitle"></h2><p id="holdDesc"></p><div class="actions" id="holdActions"></div>
+  </div>
+ </div>
+ <div id="issue" role="alert" hidden></div>
+</section>
+<section id="transport" aria-label="回放控制" hidden>
+ <div class="playrow">
+  <strong id="tapeName"></strong>
+  <button id="back" aria-label="退一步" title="退一步">−1</button>
+  <button id="play">播放</button>
+  <button id="step" aria-label="进一步" title="进一步">+1</button>
+  <input id="seek" aria-label="定位模拟步" type="range" value="0" min="0" step="1" max="4620">
+  <output id="tick">0 / 4620</output>
+  <button id="next">下一事件</button><button id="tapeScore">评分与导出</button><button id="leave">退出</button>
+ </div>
+ <div id="transportNote"></div>
+</section>
+<section class="dash" aria-label="船队监测" hidden id="dash">
+  <div class="meter">
+    <div><b>电池</b><output id="power">100</output><span id="powerHint"></span></div>
+    <div id="battery" class="segments"></div>
+  </div>
+  <div class="meter hull"><div><b>艇体</b><output id="hp">8 / 8</output></div><div id="heart" class="segments"></div></div>
+  <div id="ships"></div>
+</section>
+<footer>
+ <span><kbd>W A S D</kbd> 驾驶</span><span><kbd>左键</kbd> 瞄准射击</span><span><kbd>空格</kbd> 近距补盾</span><span><kbd>松开两键</kbd> 回充</span><span><kbd>Esc</kbd> 暂停</span>
+</footer>
+</main>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+ <div class="sheetTop"><h2 id="sheetTitle"></h2><button id="close" aria-label="关闭窗口">关闭 ×</button></div>
+ <div id="contents"></div>
+</dialog>
+<noscript>需要启用 JavaScript。请在桌面 Chrome 或 Edge 打开。</noscript>
+<script src="./three.min.js"></script>
+<script>
+"use strict";
+/* — data.js — */
+/* 潮汐港 06207 | 可移植起始数据。时间用秒，位置用海图像素，正右与正下为正方向。 */
+const HARBOR = {
+  edition: "First Light 1.0", title:"护航到天亮", unit:"1280 × 720, px / s, +x east, +y south", hz:60,
+  width:1280, height:720, limit:90, target:2,
+  player:{id:"P",x:264,y:360,dirX:0,dirY:-1,hp:8,r:13,speed:226,power:100},
+  cargo:{hp:5,cap:4,r:17},
+  power:{max:100,shot:4,transfer:10,restore:2,range:114,transferTicks:33,delayTicks:24,rechargePerSecond:24},
+  pulse:{r:4,speed:525,cooldown:10,lifetime:142,damage:1},
+  // 各航点为 [秒, x, y]。匀速走完每段，各船在不同时间通过交叉点。
+  routes:[
+    {id:"A",name:"苍鹭",shield:4,color:"#83efc9",path:[[0,136,177],[12,319,171],[27,547,358],[39,730,512],[52,929,532],[62,1082,427],[69,1190,426]]},
+    {id:"B",name:"白鲟",shield:2,color:"#91d9ff",path:[[0,76,360],[16,208,358],[29,422,530],[40,641,534],[51,840,279],[62,1012,163],[77,1190,172]]},
+    {id:"C",name:"琥珀",shield:4,color:"#ffd18a",path:[[0,121,549],[13,289,546],[26,458,362],[42,666,175],[56,848,178],[70,1030,312],[82,1190,310]]}
+  ],
+  marks:[
+    {id:"M1",x:365,y:327,r:30},{id:"M2",x:540,y:154,r:24},
+    {id:"M3",x:683,y:361,r:32},{id:"M4",x:847,y:589,r:24},{id:"M5",x:1030,y:380,r:27}
+  ],
+  hostile:{
+    hunt:{label:"追猎",r:15,hp:2,speed:67,distance:148,range:315,warn:39,rest:98,lead:0.55,v:176},
+    trap:{label:"截击",r:17,hp:3,speed:58,distance:201,range:372,warn:55,rest:113,lead:1,v:210},
+    shell:{r:5,lifetime:177,damage:1}
+  },
+  // [出现秒, H 追猎 / T 截击, x, y, 首要目标]。目标离场后改追最近的护送对象。
+  waves:[
+    [0,"H",380,54,"A"],[2,"H",175,680,"C"],[6,"T",581,388,"B"],
+    [10,"H",46,218,"A"],[12,"H",550,665,"B"],[15,"T",714,94,"C"],
+    [19,"H",252,64,"C"],[21,"H",259,666,"B"],[24,"T",854,490,"A"],
+    [27,"H",61,428,"P"],[30,"H",825,42,"C"],[32,"T",902,593,"B"],
+    [35,"H",532,684,"A"],[37,"H",376,126,"C"],[39,"T",1053,295,"B"],
+    [42,"H",756,56,"C"],[43,"H",394,664,"P"],[46,"T",1138,561,"A"],
+    [49,"H",651,662,"A"],[50,"H",1102,61,"C"],[52,"T",1248,344,"B"],
+    [55,"H",525,402,"B"],[57,"H",1003,679,"A"],[58,"T",1249,156,"C"],
+    [61,"H",856,61,"B"],[62,"H",792,667,"P"],[65,"T",1234,532,"A"],
+    [67,"H",925,388,"C"],[68,"H",1109,49,"B"],[71,"T",1240,581,"C"],
+    [73,"H",864,224,"B"],[75,"H",1192,57,"C"]
+  ],
+  // 各轮廓的局部坐标以艇中心为零、朝 +X。小型多边形构成独立原始素材。
+  shapes:{
+    player:[[25,0],[5,8],[-11,11],[-17,7],[-13,0],[-17,-7],[-11,-11],[5,-8]],
+    cargo:[[25,0],[19,10],[-18,10],[-23,6],[-23,-6],[-18,-10],[19,-10]],
+    hunt:[[18,-12],[7,-2],[10,0],[7,2],[18,12],[-1,10],[-13,5],[-17,0],[-13,-5],[-1,-10]],
+    trap:[[20,0],[-9,19],[-5,6],[-17,0],[-5,-6],[-9,-19]]
+  },
+  controls:{up:1,left:2,down:4,right:8,fire:16,transfer:32}
+};
+
+/* — sim.js — */
+/* 护航到天亮 | 60 Hz 无 DOM 模拟。所有回放和实战共用本文件。 */
+const Sea = (() => {
+  "use strict";
+  const D=HARBOR,F=D.hz,limit=D.limit*F,empty=[0,264,0];
+  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  function unit(x,y){const n=Math.hypot(x,y)||1;return [x/n,y/n]}
+  const round=n=>Math.round(n*1e5)/1e5;
+  function route(path,tick){
+    const t=tick/F;
+    let j=1;
+    while(j<path.length-1 && path[j][0]<=t)j++;
+    let [s,x,y]=path[j-1],[z,u,v]=path[j];
+    const f=clamp((t-s)/(z-s),0,1);
+    return {x:x+(u-x)*f,y:y+(v-y)*f,vx:(u-x)/(z-s),vy:(v-y)/(z-s)};
+  }
+  function create(){
+    return {tick:0, remaining:limit, result:'', reason:'', paused:false, wave:0, seq:0,
+      player:{...D.player,vx:0,vy:0,last:-1000,fireAt:0,sendAt:0,flash:0},
+      cargo:D.routes.map(m=>({...D.cargo,id:m.id,shield:m.shield,mode:'sea',flash:0,...route(m.path,0)})),
+      marks:D.marks.map(o=>({...o})),enemies:[],shots:[],log:[],kills:0,arrived:0,lost:0,
+      effects:[],armed:false,link:null,inputs:empty.slice()};
+  }
+  const event=(s,kind,...data)=>s.log.push([s.tick,kind,...data]);
+  const effect=(s,kind,o,duration,detail)=>s.effects.push({kind,x:o.x,y:o.y,born:s.tick,duration,detail});
+  // 相对位移在 [0,1] 内第一次进入合并圆；已经接触按 0，擦边算命中。
+  function sweep(x,y,dx,dy,r){
+    const c=x*x+y*y-r*r;
+    if(c<=0)return 0;
+    const a=dx*dx+dy*dy,b=x*dx+y*dy;
+    if(a<1e-20||b>=0)return Infinity;
+    const disc=b*b-a*c;
+    if(disc < -1e-10*Math.max(1,b*b,a*c))return Infinity;
+    const t=c/(-b+Math.sqrt(Math.max(0,disc)));
+    return t<=1+1e-10 ? Math.min(t,1) : Infinity;
+  }
+  function hitTime(q,c){
+    const x=c.ox??c.x,y=c.oy??c.y;
+    return sweep(q.x-x,q.y-y,q.dx-(c.x-x),q.dy-(c.y-y),q.r+c.r);
+  }
+  function bump(s,a){
+    a.x=clamp(a.x,31,D.width-32);a.y=clamp(a.y,46,D.height-46);
+    for(let b of s.marks){
+      const r=b.r+a.r+1,d=dist(a,b);
+      if(d<r){
+        let [x,y]=d>0?unit(a.x-b.x,a.y-b.y):[1,0];
+        a.x=b.x+x*r;a.y=b.y+y*r;
+      }
+    }
+  }
+  function previous(o){o.ox=o.x;o.oy=o.y;if(o.flash>0)o.flash--}
+  function velocity(o){o.vx=(o.x-o.ox)*F;o.vy=(o.y-o.oy)*F}
+  function fire(s,a,dx,dy){
+    const friendly=a.id==='P',rule=friendly?D.pulse:D.hostile.shell,speed=(friendly?rule.speed:D.hostile[a.kind].v)/F;
+    const q={id:++s.seq,source:a.id,x:a.x,y:a.y,dx:dx*speed,dy:dy*speed,r:rule.r,ttl:rule.lifetime,damage:rule.damage,friendly};
+    // 记录发射时的敌艇坐标，供试玩评分复核提前量。不会改变飞行或伤害。
+    if(friendly)q.atLaunch=s.enemies.map(e=>[e.id,e.x,e.y,e.vx,e.vy]);
+    s.shots.push(q);
+    event(s,'shot',q.id,a.id,round(q.x),round(q.y),round(q.dx),round(q.dy));
+    effect(s,'spark',{x:a.x+dx*18,y:a.y+dy*18},7,friendly);
+  }
+  function nearest(s){
+    return s.cargo.filter(c=>c.mode==='sea'&&c.shield<c.cap&&dist(s.player,c)<=D.power.range)
+      .sort((a,b)=>dist(s.player,a)-dist(s.player,b))[0];
+  }
+  function pilot(s,u){
+    const [keys,tx,ty]=u,p=s.player,w=D.power;
+    previous(p);
+    const [x,y]=unit(!!(keys&8)-!!(keys&2),!!(keys&4)-!!(keys&1));
+    p.x+=x*p.speed/F;p.y+=y*p.speed/F;bump(s,p);velocity(p);
+    if(Math.hypot(tx-p.x,ty-p.y)>.01)[p.dirX,p.dirY]=unit(tx-p.x,ty-p.y);
+    s.armed=false;s.link=null;
+    const target=nearest(s);
+    // 同时输入时优先供电，避免一次操作误扣两笔；长按无效操作既不扣费也不回充。
+    if(keys&32){
+      if(target&&p.power>=w.transfer&&s.tick>=p.sendAt){
+        const from=target.shield;
+        target.shield=Math.min(target.cap,from+w.restore);
+        p.power-=w.transfer;p.sendAt=s.tick+w.transferTicks;p.last=s.tick;
+        s.link=target.id;effect(s,'send',target,22,{x:p.x,y:p.y});
+        event(s,'send',target.id,from,target.shield,round(p.power),round(dist(p,target)));
+      }
+    }else if(keys&16){
+      if(p.power>=w.shot&&s.tick>=p.fireAt){
+        p.power-=w.shot;p.fireAt=s.tick+D.pulse.cooldown;p.last=s.tick;
+        fire(s,p,p.dirX,p.dirY);s.armed=true;
+      }
+    }else if(s.tick-p.last>=w.delayTicks && p.power<w.max){
+      const prev=p.power;
+      p.power=Math.min(w.max,round(p.power+w.rechargePerSecond/F));
+      if(s.tick-p.last===w.delayTicks||p.power===w.max||s.inputs[0]&48)event(s,'charge',prev,p.power);
+    }
+  }
+  function spawn(s){
+    while(s.wave<D.waves.length && D.waves[s.wave][0]*F<s.tick){
+      const [,k,x,y,prey]=D.waves[s.wave++],kind=k==='H'?'hunt':'trap',v=D.hostile[kind];
+      const e={id:'E'+s.wave,kind,prey,x,y,vx:0,vy:0,hp:v.hp,r:v.r,flash:0,cool:27,wind:0,ax:-1,ay:0};
+      s.enemies.push(e);event(s,'spawn',e.id,kind,prey);
+      effect(s,'entry',e,28,kind);
+    }
+  }
+  // 追猎追向当前位置，截击抢占 4 秒后的航路。蓄力一旦开始便锁定方向，留出躲避窗口。
+  function hunt(s,e){
+    previous(e);
+    const v=D.hostile[e.kind],trap=e.kind==='trap',p=s.player;
+    let t=e.prey==='P'?p:s.cargo.find(c=>c.id===e.prey&&c.mode==='sea');
+    if(!t)t=s.cargo.filter(c=>c.mode==='sea').sort((a,b)=>dist(e,a)-dist(e,b))[0]||p;
+    if(dist(e,p)<92&&dist(e,p)<dist(e,t))t=p;
+    if(e.wind>0){
+      if(!--e.wind){fire(s,e,e.ax,e.ay);e.cool=v.rest}
+    }else{
+      if(e.cool>0)e.cool--;
+      const d=dist(e,t);
+      if(!e.cool&&d<v.range){
+        const lead=v.lead*(v.warn/F+d/v.v);
+        [e.ax,e.ay]=unit(t.x+clamp(t.vx*lead,-76,76)-e.x,t.y+clamp(t.vy*lead,-76,76)-e.y);
+        if(!e.ax&&!e.ay)e.ax=1;
+        e.wind=v.warn;event(s,'lock',e.id,t.id);
+      }else{
+        const ahead=trap&&t!==p?route(D.routes.find(m=>m.id===t.id).path,s.tick+240):t;
+        let [x,y]=unit(ahead.x-e.x,ahead.y-e.y);
+        const sign=(+e.id.slice(1))%2?1:-1;
+        const forward=clamp((dist(e,ahead)-v.distance)/48,-.75,1);
+        const side=sign*(trap?.72:.5)*(1-Math.abs(forward)*.86);
+        let dx=x*forward-y*side,dy=y*forward+x*side;
+        // 分离同伴，绕开通航标，避免多艇永久重叠。
+        for(let other of [...s.enemies,...s.marks]){
+          if(other===e||other.hp===0)continue;
+          const gap=dist(e,other)-e.r-other.r;
+          if(gap>=24)continue;
+          const [a,b]=unit(e.x-other.x,e.y-other.y);
+          const pull=(24-gap)/22;
+          dx+=pull*(a-b*.72*sign);dy+=pull*(b+a*.72*sign);
+        }
+        const speed=v.speed/F/Math.max(1,Math.hypot(dx,dy));
+        e.x+=dx*speed;e.y+=dy*speed;bump(s,e);
+        [e.ax,e.ay]=unit(t.x-e.x,t.y-e.y);
+      }
+    }
+    velocity(e);
+  }
+  function impacts(s){
+    const hits=[],friends=[s.player,...s.cargo.filter(c=>c.mode==='sea')];
+    for(const q of s.shots){
+      for(const c of s.marks.concat(q.friendly?s.enemies:friends)){
+        const t=hitTime(q,c);
+        if(t!==Infinity)hits.push({q,c,t,mark:c.id.startsWith('M')});
+      }
+    }
+    // 按真正的步内时刻全局排序；精确同时优先航标，再按发射序号与目标编号。
+    hits.sort((a,b)=>a.t-b.t||Number(b.mark)-Number(a.mark)||a.q.id-b.q.id||(a.c.id<b.c.id?-1:a.c.id>b.c.id?1:0));
+    for(let {q,c,t,mark} of hits){
+      if(!q.ttl||c.hp===0)continue;
+      const left=Math.min(75,q.ttl-t);
+      q.ttl=0;
+      const at={x:q.x+q.dx*t,y:q.y+q.dy*t};
+      event(s,'hit',q.id,c.id,round(t),q.source);
+      effect(s,mark?'block':'hit',at,14,q.friendly);
+      if(mark){
+        if(!q.friendly){
+          const ray=friends.filter(k=>k.hp>0).map(k=>[k.id,sweep(at.x-k.x,at.y-k.y,q.dx*left,q.dy*left,k.r+q.r)])
+            .filter(o=>Number.isFinite(o[1])).sort((a,b)=>a[1]-b[1])[0];
+          if(ray)event(s,'cover',q.id,c.id,ray[0],round(ray[1]*left));
+        }
+        continue;
+      }
+      if(q.friendly&&q.atLaunch){
+        const pos=q.atLaunch.find(a=>a[0]===c.id);
+        if(pos){
+          const [,x,y,vx,vy]=pos,[nx,ny]=unit(q.dx,q.dy);
+          const offset=(y-at.y)*nx-(x-at.x)*ny;
+          if(Math.abs(offset)>c.r+q.r && offset*(vy*nx-vx*ny)<0)
+            event(s,'lead',q.id,c.id,round(Math.abs(offset)));
+        }
+      }
+      if(c.shield>0)c.shield=Math.max(0,c.shield-q.damage);
+      else c.hp=Math.max(0,c.hp-q.damage);
+      c.flash=8;
+      if(!c.hp){
+        if(q.friendly)s.kills++;
+        else if(c!==s.player){s.lost++;c.mode='lost'}
+        event(s,'sink',c.id,q.source);
+        effect(s,'sink',c,40,q.friendly);
+      }
+    }
+    for(let q of s.shots)if(q.ttl){q.x+=q.dx;q.y+=q.dy;q.ttl--}
+    s.shots=s.shots.filter(q=>q.ttl&&q.x>=-12&&q.x<=D.width+12&&q.y>=-12&&q.y<=D.height+12);
+    s.enemies=s.enemies.filter(e=>e.hp>0);
+  }
+  function finish(s){
+    let reason='';
+    if(!s.player.hp)reason='艇体损毁';
+    else if(s.lost>=2)reason='失去两艘货艇';
+    else if(!s.remaining)reason='航窗关闭';
+    else if(s.arrived>=D.target)reason='完成护航';
+    if(reason){
+      s.reason=reason;s.result=reason==='完成护航'?'win':'loss';
+      event(s,'end',s.result,reason,s.arrived,s.lost,s.player.hp);
+    }
+  }
+  function step(s,u=empty){
+    if(s.result||s.paused)return s;
+    s.tick++;s.remaining=Math.max(0,limit-s.tick);
+    s.effects=s.effects.filter(e=>s.tick-e.born<e.duration);
+    s.cargo.forEach((c,i)=>{
+      previous(c);
+      if(c.mode==='sea')Object.assign(c,route(D.routes[i].path,s.tick));
+    });
+    pilot(s,u);spawn(s);
+    for(let e of s.enemies)hunt(s,e);
+    impacts(s);
+    s.cargo.forEach((c,i)=>{
+      if(c.mode==='sea'&&s.tick>=D.routes[i].path.at(-1)[0]*F){
+        c.mode='safe';s.arrived++;event(s,'safe',c.id,c.hp,c.shield);effect(s,'safe',c,42);
+      }
+    });
+    s.inputs=u.slice();finish(s);return s;
+  }
+  function interrupt(s,input){
+    input.keys=0;input.held=false;
+    if(!s.result){s.paused=true;s.armed=false;s.link=null;s.inputs=[0,s.inputs[1],s.inputs[2]]}
+  }
+  function summary(s){
+    return {tick:s.tick,result:s.result,reason:s.reason,remaining:s.remaining,arrived:s.arrived,lost:s.lost,
+      hull:s.player.hp,power:s.player.power,kills:s.kills,ships:s.cargo.map(c=>[c.id,c.mode,c.hp,c.shield])};
+  }
+  return {D,F,limit,empty,dist,unit,clamp,route,create,step,round,sweep,hitTime,nearest,impacts,finish,summary,interrupt};
+})();
+
+/* — tapes.js — */
+/* 离线预录的正常输入、命中顺序、整秒与终局基线。禁止启动时重新自算期望值。 */
+const TAPES={"rescue":{"label":"晨光归港","entry":"[首次生效步, 按键掩码, 瞄准 X, 瞄准 Y]","inputs":[[1,2,76,360],
+[25,41,329,76],
+[49,25,353,65],
+[73,22,329,77],
+[97,6,204,362],
+[121,8,209,361],
+[145,22,161,674],
+[169,20,168,674],
+[193,9,224,361],
+[217,3,229,361],
+[241,9,234,361],
+[265,6,238,361],
+[289,9,243,361],
+[313,6,248,361],
+[337,9,253,360],
+[361,4,258,360],
+[385,25,533,380],
+[409,12,514,377],
+[433,6,272,360],
+[457,3,277,360],
+[481,9,282,360],
+[505,2,287,360],
+[529,8,292,359],
+[553,2,297,359],
+[577,8,302,359],
+[601,2,306,359],
+[625,19,97,205],
+[649,24,74,211],
+[673,19,104,204],
+[697,12,326,359],
+[721,12,331,359],
+[745,28,509,627],
+[769,28,490,608],
+[793,3,337,186],
+[817,9,343,191],
+[841,9,349,196],
+[865,3,355,201],
+[889,35,362,206],
+[913,9,692,123],
+[937,28,677,141],
+[961,6,667,154],
+[985,24,649,177],
+[1009,22,641,186],
+[1033,6,397,365],
+[1057,4,403,367],
+[1081,1,409,368],
+[1105,4,415,370],
+[1129,9,421,372],
+[1153,19,261,105],
+[1177,19,268,131],
+[1201,8,439,376],
+[1225,4,445,378],
+[1249,12,451,379],
+[1273,22,262,624],
+[1297,22,261,637],
+[1321,9,469,384],
+[1345,9,475,385],
+[1369,2,480,387],
+[1393,8,486,389],
+[1417,0,492,390],
+[1441,0,498,392],
+[1465,28,811,468],
+[1489,28,832,478],
+[1513,25,832,478],
+[1537,6,522,398],
+[1561,3,528,399],
+[1585,3,534,401],
+[1609,8,540,403],
+[1633,3,103,423],
+[1657,22,129,413],
+[1681,19,156,413],
+[1705,6,133,415],
+[1729,12,570,413],
+[1753,9,576,414],
+[1777,8,582,414],
+[1801,8,589,414],
+[1825,3,780,79],
+[1849,25,759,95],
+[1873,25,762,93],
+[1897,6,615,415],
+[1921,6,621,415],
+[1945,22,885,561],
+[1969,28,869,540],
+[1993,28,873,549],
+[2017,1,647,416],
+[2041,3,653,416],
+[2065,12,660,416],
+[2089,8,666,416],
+[2113,22,558,641],
+[2137,22,550,652],
+[2161,9,685,417],
+[2185,1,692,417],
+[2209,8,698,417],
+[2233,3,416,141],
+[2257,3,403,136],
+[2281,19,403,136],
+[2305,22,445,149],
+[2329,12,730,418],
+[2353,9,1018,307],
+[2377,41,996,315],
+[2401,28,974,322],
+[2425,22,958,327],
+[2449,12,762,406],
+[2473,2,768,402],
+[2497,9,774,398],
+[2521,4,780,393],
+[2545,25,778,72],
+[2569,19,767,65],
+[2593,12,427,638],
+[2617,6,452,627],
+[2641,22,477,616],
+[2665,22,463,623],
+[2689,9,824,373],
+[2713,9,830,370],
+[2737,9,836,367],
+[2761,0,842,365],
+[2785,28,1110,576],
+[2809,28,1122,567],
+[2833,19,1122,567],
+[2857,3,867,353],
+[2881,9,873,350],
+[2905,6,879,347],
+[2929,9,886,345],
+[2953,22,689,643],
+[2977,22,677,649],
+[3025,9,1051,83],
+[3049,9,1073,73],
+[3073,25,1043,87],
+[3097,25,1018,98],
+[3121,6,934,326],
+[3145,28,1205,323],
+[3169,9,1225,333],
+[3193,25,1225,333],
+[3217,3,817,177],
+[3241,2,822,178],
+[3265,34,827,178],
+[3289,9,975,306],
+[3313,22,563,382],
+[3337,22,586,370],
+[3361,22,609,358],
+[3385,9,999,297],
+[3409,12,1005,295],
+[3433,28,1010,640],
+[3457,28,1008,652],
+[3481,3,1022,290],
+[3505,25,1204,172],
+[3529,9,1225,165],
+[3577,3,1202,174],
+[3601,6,1176,185],
+[3625,25,1166,200],
+[3649,12,1063,280],
+[3673,19,868,84],
+[3697,28,864,77],
+[3721,6,1081,275],
+[3745,6,818,617],
+[3769,6,825,621],
+[3793,6,819,626],
+[3817,4,819,626],
+[3841,9,804,648],
+[3865,6,817,615],
+[3889,9,792,640],
+[3913,28,1254,553],
+[3937,24,1248,547],
+[3961,25,1248,547],
+[3985,22,848,640],
+[4009,22,876,641],
+[4033,19,905,394],
+[4057,25,911,391],
+[4081,12,1161,295],
+[4105,9,1099,46],
+[4129,17,1104,46],
+[4153,17,1095,46],
+[4177,1,1087,46],
+[4201,3,1107,168],
+[4225,44,1112,168],
+[4249,12,1153,240],
+[4273,12,1220,550],
+[4297,4,1226,560],
+[4321,19,1226,560],
+[4345,28,1214,539],
+[4369,3,1178,241],
+[4393,19,906,219],
+[4417,3,893,220],
+[4441,12,1083,311],
+[4465,38,1089,311],
+[4489,9,1203,241],
+[4513,9,1181,96],
+[4537,4,1184,85],
+[4561,25,1184,85],
+[4585,28,1175,123],
+[4609,3,1228,241]],"hits":[[75,1,"E1",0.17767,"P"],
+[80,2,"E1",0.85562,"P"],
+[131,3,"A",0.82314,"E1"],
+[180,7,"E2",0.10451,"P"],
+[186,8,"E2",0.38085,"P"],
+[221,12,"C",0.64969,"E2"],
+[413,13,"E3",0.05183,"P"],
+[419,14,"E3",0.15126,"P"],
+[425,15,"E3",0.52728,"P"],
+[669,19,"E4",0.23886,"P"],
+[682,20,"E4",0.09807,"P"],
+[745,21,"A",0.24392,"E4"],
+[779,25,"E5",0.28592,"P"],
+[784,26,"E5",0.47299,"P"],
+[952,31,"M2",0.31585,"P"],
+[958,32,"M2",0.1665,"P"],
+[960,30,"E6",0.43398,"P"],
+[1007,33,"E6",0.02978,"P"],
+[1012,34,"E6",0.36464,"P"],
+[1188,38,"E7",0.19528,"P"],
+[1193,39,"E7",0.36914,"P"],
+[1309,43,"E8",0.10923,"P"],
+[1314,44,"E8",0.80487,"P"],
+[1501,48,"E9",0.28942,"P"],
+[1507,49,"E9",0.76964,"P"],
+[1514,50,"E9",0.46373,"P"],
+[1700,56,"E10",0.30647,"P"],
+[1706,57,"E10",0.799,"P"],
+[1880,61,"E11",0.68122,"P"],
+[1886,62,"E11",0.46842,"P"],
+[1982,66,"E12",0.67279,"P"],
+[1993,67,"E12",0.45223,"P"],
+[2004,68,"E12",0.80915,"P"],
+[2143,74,"E13",0.33863,"P"],
+[2149,75,"E13",0.03521,"P"],
+[2310,79,"E14",0.64939,"P"],
+[2315,81,"E14",0.86393,"P"],
+[2361,80,"C",0.15206,"E14"],
+[2427,85,"E15",0.70645,"P"],
+[2433,86,"E15",0.30809,"P"],
+[2439,87,"E15",0.34248,"P"],
+[2585,90,"E16",0.70446,"P"],
+[2592,91,"E16",0.52654,"P"],
+[2624,95,"C",0.97447,"E16"],
+[2679,96,"E17",0.64698,"P"],
+[2685,97,"E17",0.49344,"P"],
+[2821,101,"E18",0.95513,"P"],
+[2827,102,"E18",0.72875,"P"],
+[2833,103,"E18",0.52395,"P"],
+[2996,109,"E19",0.87233,"P"],
+[3002,110,"E19",0.67421,"P"],
+[3109,118,"E20",0.82569,"P"],
+[3115,119,"E20",0.21057,"P"],
+[3158,117,"C",0.93391,"E20"],
+[3170,125,"M5",0.89083,"P"],
+[3179,123,"E21",0.64864,"P"],
+[3186,124,"E21",0.6672,"P"],
+[3212,126,"E21",0.00937,"P"],
+[3292,127,"B",0.53867,"E21"],
+[3358,130,"E22",0.01684,"P"],
+[3363,131,"E22",0.12359,"P"],
+[3387,137,"M3",0.70088,"P"],
+[3473,138,"E23",0.58749,"P"],
+[3479,139,"E23",0.55538,"P"],
+[3545,143,"E24",0.41091,"P"],
+[3551,144,"E24",0.18169,"P"],
+[3644,146,"E24",0.52644,"P"],
+[3647,145,"C",0.40131,"E24"],
+[3700,149,"E25",0.57263,"P"],
+[3706,150,"E25",0.62191,"P"],
+[3824,154,"M4",0.95426,"E26"],
+[3949,155,"E27",0.71448,"P"],
+[3956,156,"E27",0.13905,"P"],
+[3962,157,"E27",0.74397,"P"],
+[3965,160,"M4",0.80272,"E26"],
+[4023,164,"E26",0.36023,"P"],
+[4028,165,"E26",0.74572,"P"],
+[4055,168,"E28",0.92619,"P"],
+[4061,169,"E28",0.95899,"P"],
+[4174,173,"E29",0.72523,"P"],
+[4180,175,"B",0.15037,"E29"],
+[4180,174,"E29",0.56907,"P"],
+[4335,179,"E30",0.8547,"P"],
+[4348,180,"E30",0.27323,"P"],
+[4360,181,"E30",0.40367,"P"],
+[4418,182,"C",0.38996,"E30"],
+[4426,185,"E31",0.94563,"P"],
+[4432,186,"E31",0.95465,"P"],
+[4582,188,"E32",0.52875,"P"],
+[4589,190,"E32",0.24592,"P"]],"path":[[60,269,264,8,82,0,0,0],
+[120,174,360,8,73.2,1,0,0],
+[180,200,469,8,66.8,1,0,0],
+[240,200,386,8,75.6,2,0,0],
+[300,232,355,8,99.6,2,0,0],
+[360,264,323,8,100,2,0,0],
+[420,358,382,8,88,2,0,0],
+[480,262,414,8,100,3,0,0],
+[540,281,350,8,100,3,0,0],
+[600,326,350,8,100,3,0,0],
+[660,217,286,8,84,3,0,0],
+[720,262,286,8,68.8,4,0,0],
+[780,422,446,8,62.400000000000006,4,0,0],
+[840,454,350,8,71.2,5,0,0],
+[900,422,191,8,80.4,5,0,0],
+[960,502,157,8,78,5,0,0],
+[1020,497,253,8,63.599999999999994,6,0,0],
+[1080,402,440,8,72.4,6,0,0],
+[1140,434,408,8,96.4,6,0,0],
+[1200,346,245,8,80,7,0,0],
+[1260,468,368,8,97.6,7,0,0],
+[1320,372,528,8,80,8,0,0],
+[1380,455,400,8,97.6,8,0,0],
+[1440,500,400,8,100,8,0,0],
+[1500,596,496,8,84,8,0,0],
+[1560,628,528,8,68.8,9,0,0],
+[1620,545,400,8,92.8,9,0,0],
+[1680,463,400,8,88,9,0,0],
+[1740,381,437,8,88,10,0,0],
+[1800,567,405,8,100,10,0,0],
+[1860,626,309,8,92,10,0,0],
+[1920,658,277,8,83.2,11,0,0],
+[1980,562,437,8,76.8,11,0,0],
+[2040,658,443,8,61.6,12,0,0],
+[2100,703,443,8,85.6,12,0,0],
+[2160,620,571,8,70.4,13,0,0],
+[2220,729,416,8,88,13,0,0],
+[2280,672,285,8,100,13,0,0],
+[2340,576,317,8,80,14,0,0],
+[2400,736,221,8,82.8,14,0,0],
+[2460,768,381,8,62.8,15,0,0],
+[2520,773,349,8,85.2,15,0,0],
+[2580,805,343,8,78.8,15,0,0],
+[2640,773,439,8,87.6,16,0,0],
+[2700,677,535,8,67.6,17,0,0],
+[2760,837,375,8,90,17,0,0],
+[2820,933,471,8,83.6,17,0,0],
+[2880,837,375,8,68.4,18,0,0],
+[2940,869,343,8,92.4,18,0,0],
+[3000,773,439,8,77.2,18,0,0],
+[3060,805,407,8,70.8,19,0,0],
+[3120,965,248,8,55.599999999999994,20,0,0],
+[3180,997,343,8,46.8,20,0,0],
+[3240,1029,184,8,38,21,0,0],
+[3300,880,152,8,42.4,21,0,0],
+[3360,784,248,8,27.200000000000003,21,0,0],
+[3420,816,279,8,20.8,22,0,0],
+[3480,976,439,8,5.600000000000001,23,0,0],
+[3540,1008,279,8,1.6,23,0,0],
+[3600,1040,120,8,25.6,23,0,0],
+[3660,1072,152,8,23.200000000000003,24,0,0],
+[3720,1104,184,8,4.800000000000001,25,0,0],
+[3780,944,343,8,22.4,25,0,0],
+[3840,848,530,8,46.4,25,0,0],
+[3900,880,498,8,70.4,25,0,0],
+[3960,1066,530,8,55.2,25,0,0],
+[4020,1035,562,8,31.200000000000003,26,0,0],
+[4080,1003,466,8,7.200000000000003,28,0,0],
+[4140,1130,421,8,12,28,1,0],
+[4200,1130,195,8,3.2,29,1,0],
+[4260,1162,227,8,7.6,29,1,0],
+[4320,1248,413,8,31.6,29,1,0],
+[4380,1216,381,8,11.600000000000001,30,1,0],
+[4440,1056,221,8,4.4,31,1,0],
+[4500,1088,317,8,8.8,31,1,0],
+[4560,1184,311,8,32.8,31,1,0],
+[4620,1216,279,8,12.799999999999997,32,2,0]],"events":[[25,"send","B",2,4,90,96.86114],
+[80,"sink","E1","P"],
+[186,"sink","E2","P"],
+[425,"sink","E3","P"],
+[682,"sink","E4","P"],
+[784,"sink","E5","P"],
+[889,"send","A",2,4,80.4,90.5099],
+[1012,"sink","E6","P"],
+[1193,"sink","E7","P"],
+[1314,"sink","E8","P"],
+[1514,"sink","E9","P"],
+[1706,"sink","E10","P"],
+[1886,"sink","E11","P"],
+[2004,"sink","E12","P"],
+[2149,"sink","E13","P"],
+[2315,"sink","E14","P"],
+[2377,"send","C",2,4,82.8,88.78229],
+[2439,"sink","E15","P"],
+[2592,"sink","E16","P"],
+[2685,"sink","E17","P"],
+[2833,"sink","E18","P"],
+[3002,"sink","E19","P"],
+[3115,"sink","E20","P"],
+[3212,"sink","E21","P"],
+[3265,"send","C",2,4,37.6,107.62769],
+[3363,"sink","E22","P"],
+[3479,"sink","E23","P"],
+[3644,"sink","E24","P"],
+[3706,"sink","E25","P"],
+[3962,"sink","E27","P"],
+[4028,"sink","E26","P"],
+[4061,"sink","E28","P"],
+[4140,"safe","A",5,4],
+[4180,"sink","E29","P"],
+[4225,"send","B",2,4,2.8,55.06859],
+[4360,"sink","E30","P"],
+[4432,"sink","E31","P"],
+[4465,"send","C",2,4,4,37.10669],
+[4589,"sink","E32","P"],
+[4620,"safe","B",5,4],
+[4620,"end","win","完成护航",2,0,8]],"out":{"tick":4620,"result":"win","reason":"完成护航","remaining":780,"arrived":2,"lost":0,"hull":8,"power":12.799999999999997,"kills":32,"ships":[["A","safe",5,4],
+["B","safe",5,4],
+["C","sea",5,4]]}},"miss":{"label":"防线失守","entry":"[首次生效步, 按键掩码, 瞄准 X, 瞄准 Y]","inputs":[[1,9,538,215],
+[61,16,480,304],
+[131,6,520,300],
+[201,16,660,368],
+[281,0,660,368]],"hits":[[131,2,"A",0.82314,"E1"],
+[221,9,"C",0.64969,"E2"],
+[241,11,"A",0.85958,"E1"],
+[247,10,"M3",0.95213,"P"],
+[257,12,"M3",0.95213,"P"],
+[267,13,"M3",0.95213,"P"],
+[277,14,"M3",0.95213,"P"],
+[287,15,"M3",0.95213,"P"],
+[297,16,"M3",0.95213,"P"],
+[307,17,"M3",0.95213,"P"],
+[317,18,"M3",0.95213,"P"],
+[365,19,"C",0.44739,"E2"],
+[377,20,"A",0.08557,"E1"],
+[510,21,"C",0.24461,"E2"],
+[515,22,"A",0.9641,"E1"],
+[587,23,"B",0.10545,"E3"],
+[649,24,"C",0.4897,"E2"],
+[663,25,"A",0.93957,"E1"],
+[673,26,"M1",0.62198,"E3"],
+[745,27,"A",0.24392,"E4"],
+[787,28,"C",0.09475,"E2"],
+[808,29,"A",0.71032,"E1"],
+[838,31,"M1",0.41629,"E3"],
+[862,30,"A",0.44298,"E4"],
+[923,32,"C",0.71521,"E2"],
+[941,33,"A",0.79557,"E1"],
+[982,34,"P",0.69497,"E5"],
+[1007,36,"M1",0.66856,"E3"],
+[1036,39,"C",0,"E5"],
+[1060,37,"C",0.07685,"E2"],
+[1088,38,"B",0.861,"E1"],
+[1124,40,"P",0.86361,"E4"],
+[1173,45,"C",0,"E5"]],"path":[[60,424,200,8,100,0,0,0],
+[120,424,200,8,76,0,0,0],
+[180,291,333,8,86.4,0,0,0],
+[240,237,387,8,78.4,0,0,0],
+[300,237,387,8,64.8,0,0,0],
+[360,237,387,8,88.8,0,0,0],
+[420,237,387,8,100,0,0,0],
+[480,237,387,8,100,0,0,0],
+[540,237,387,8,100,0,0,0],
+[600,237,387,8,100,0,0,0],
+[660,237,387,8,100,0,0,0],
+[720,237,387,8,100,0,0,0],
+[780,237,387,8,100,0,0,0],
+[840,237,387,8,100,0,0,0],
+[900,237,387,8,100,0,0,0],
+[960,237,387,8,100,0,0,1],
+[1020,237,387,7,100,0,0,1],
+[1080,237,387,7,100,0,0,1],
+[1140,237,387,6,100,0,0,1],
+[1173,237,387,6,100,0,0,2]],"events":[[941,"sink","A","E1"],
+[1173,"sink","C","E5"],
+[1173,"end","loss","失去两艘货艇",0,2,6]],"out":{"tick":1173,"result":"loss","reason":"失去两艘货艇","remaining":4227,"arrived":0,"lost":2,"hull":6,"power":100,"kills":0,"ships":[["A","lost",0,0],
+["B","sea",5,0],
+["C","lost",0,0]]}}};
+
+/* — models.js — */
+/* 原创低多边形艇体。局部 +X 为艇首；每型将甲板、舷板与机件合成同一份几何体。 */
+function fleetGeometry(T,kind){
+  const verts=[],colors=[],hulls=HARBOR.shapes;
+  const deep='#0d2232',rail='#234050',teal='#1abeae',lit='#b5fff0',ivory='#f6f6e8',gray='#97bdc7',ice='#c8ebf0',glass='#136080';
+  const hot='#ff5746',gold='#ffba4b',ink='#281831',red='#ab293f';
+  const color=(v,k)=>new T.Color(v).multiplyScalar(k);
+  function face(points,c){
+    for(let v of points){verts.push(v[0],-v[1],v[2]);colors.push(c.r,c.g,c.b)}
+  }
+  function plate(poly,z,h,tint,side=deep,bevel=.92){
+    const center=[0,0];
+    for(const p of poly){center[0]+=p[0]/poly.length;center[1]+=p[1]/poly.length}
+    const lid=poly.map(([x,y])=>[center[0]+(x-center[0])*bevel,center[1]+(y-center[1])*bevel,z+h]);
+    const low=poly.map(([x,y])=>[x,y,z]);
+    for(const [i,a] of poly.entries()){
+      const j=(i+1)%poly.length;
+      const col=color(side,.88+.31*Math.sin(i*2.8+.7));
+      face([low[i],low[j],lid[i],low[j],lid[j],lid[i]],col);
+    }
+    const tris=T.ShapeUtils.triangulateShape(poly.map(p=>new T.Vector2(...p)),[]);
+    const col=color(tint,1);
+    for(const ids of tris)face(ids.map(i=>lid[i]),col);
+  }
+  function box(x,y,l,w,z,h,tint,side=deep,k=.91){
+    plate([[x-l/2,y-w/2],[x+l/2,y-w/2],[x+l/2,y+w/2],[x-l/2,y+w/2]],z,h,tint,side,k);
+  }
+  function drum(x,y,r,z,h,c,side=deep,n=12,k=.86){
+    plate(Array.from({length:n},(_,i)=>[x+r*Math.cos(2*Math.PI*i/n),y+r*Math.sin(2*Math.PI*i/n)]),z,h,c,side,k);
+  }
+  const mirror=(list,d)=>list.map(([x,y])=>[x,y*d]);
+  if(kind==='player'){
+    plate(hulls.player,1,2,gray,deep,.88);
+    plate([[24,0],[4,7],[-11,8],[-15,0],[-11,-8],[4,-7]],3,1.6,ivory,rail,.9);
+    plate([[22,0],[5,3],[-13,4],[-10,-4],[5,-3]],4.61,.5,teal,glass);
+    plate([[18,0],[7,1.3],[7,-1.3]],5.14,.2,lit,ivory);
+    box(-9,0,10,10,5,1.3,rail,deep);
+    for(let d of [-1,1]){
+      plate(mirror([[-2,5],[5,6],[-8,14],[-16,11]],d),1,1.5,rail,deep);
+      plate(mirror([[11,8],[2,12],[-18,14],[-21,10],[-11,7]],d),2.5,1.5,ice,rail);
+      plate(mirror([[7,9],[-3,11],[-17,12],[-19,10],[-7,9]],d),4,.9,teal,glass);
+      box(-13,d*10.3,6,2.8,5,.7,deep);
+      for(let k=0;k<3;k++)box(-15+k*1.65,d*10.3,.7,2.1,5.8,.4,gray);
+      box(-19,d*10.9,2.5,3.7,5.1,.6,lit,teal);
+      box(-13.2,d*2.3,3.2,3.2,6.4,.8,lit,glass);
+      box(-6.7,d*2,5.1,2,6.4,.7,teal,glass);
+      box(5,d*5.15,10,1.38,5.3,.75,rail,deep);
+      box(6.2,d*5.15,6.8,.65,6.1,.25,gray);
+      box(10,d*5.15,1.8,1.55,6.1,.5,gold);
+      box(-1,d*7.6,4,1,5.2,.5,d>0?hot:lit);
+    }
+    plate([[10,0],[2,4],[-5,3],[-6,0],[-5,-3],[2,-4]],6,1,deep,rail);
+    plate([[8.5,0],[1.2,3],[-3.9,2],[-5,0],[-3.9,-2],[1.2,-3]],7,.8,glass,deep);
+    plate([[8,0],[1.8,-2.6],[-3,-1.9],[.6,-1.6]],7.9,.15,ice,glass);
+    box(-4.1,0,1.1,4.7,8.15,.23,gray);box(-8,0,2,2,7.8,.5,gold);
+  }else if(kind.startsWith('cargo')){
+    const n=kind.slice(-1),accent=({A:teal,B:'#3c9bd1',C:'#f89d3c'})[n];
+    plate(hulls.cargo,1,2.6,accent,rail,.92);
+    plate([[23,0],[18,9],[-17,9],[-21,5],[-21,-5],[-17,-9],[18,-9]],3.61,1,ivory,rail,.95);
+    box(-1,0,28,16,4.65,.6,rail);
+    for(let d of [-1,1]){
+      box(-17,d*5,9,5,5.3,1,accent,deep);
+      box(-20,d*5,2,4,6.4,.6,ice,rail);
+      box(4,d*8.2,17,.75,5,.45,gray);
+      for(let j=0;j<3;j++){
+        const x=-7+j*7,y=d*3.7,paint=j===1&&d<0?gold:(j===0&&d>0?'#e25f38':accent);
+        box(x,y,6.7,6.5,5.45,1.5,paint,deep,.9);
+        for(let row=-1;row<2;row++)box(x+row*1.42,y,.42,5,7,.14,ivory,paint);
+      }
+    }
+    box(-13,0,5,13,6.8,2,ice,glass);
+    box(-11.8,0,1.8,10,9,.65,glass);
+    drum(-14,0,1.65,9.7,.75,lit,teal);
+    drum(15,0,3.4,5,1.5,rail,gray);
+    drum(15,0,2.1,6.6,.4,accent);box(20,0,2,2,5,.4,lit);
+  }else if(kind==='hunt'){
+    plate(hulls.hunt,1,2,red,ink);
+    for(let d of [-1,1]){
+      plate(mirror([[19,12],[9,4],[-5,3],[-12,8]],d),3,1.5,hot,ink);
+      plate(mirror([[18,11],[10,6],[5,7]],d),4.6,.4,'#ffe4b2',red);
+      box(-10,d*4.5,6,4,3.5,1,rail,ink);
+      box(-13,d*4.5,2.4,3.6,4.7,.9,hot,red);
+    }
+    plate([[13,0],[0,6],[-12,3],[-16,0],[-12,-3],[0,-6]],5,1.7,'#461f36',ink);
+    drum(1,0,4,6.8,1,hot,red,6);box(3,0,2.5,5,7.9,.55,'#fff0c6',hot);
+  }else if(kind==='trap'){
+    plate(hulls.trap,1,2.6,gold,ink);
+    plate([[17,0],[-5,15],[-1,4],[-13,0],[-1,-4],[-5,-15]],3.65,.9,'#db6424',red);
+    plate([[14,0],[1,6],[-14,0],[1,-6]],4.6,1.3,'#372438',ink);
+    drum(3,0,4.3,6,1,gold,red,4);
+    drum(3,0,2,7,1,ivory,hot,4);
+    for(let d of [-1,1])box(-5,d*11,2.4,5,6,.8,ivory,red);
+  }else if(kind==='mark'){
+    drum(0,0,30,.1,1.5,'#10233a','#0b1623',12,.94);
+    drum(0,0,27,1.7,1,'#465869',deep,12,.91);
+    drum(0,0,23,2.8,1,rail,deep,12,.88);
+    for(let i=0;i<12;i++){
+      let a=i*Math.PI/6;
+      const arc=(r,b)=>[Math.cos(a+b)*r,Math.sin(a+b)*r];
+      plate([arc(23,0),arc(23,.5),arc(17,.74),arc(17,.25)],3.9,1,i%2===0?'#ffd076':deep,rail,.99);
+    }
+    drum(0,0,15,4.5,1.1,deep,rail,8);
+    drum(0,0,11.5,5.7,1.1,gray,deep,8);
+    drum(0,0,8,7,1.2,'#924725',deep,8);
+    drum(0,0,5,8.3,1.4,'#ffdb82',red,8);
+    drum(-.8,-.8,2.8,9.8,.65,'#fff6d4',gold,8);
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(verts,3));
+  g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();g.computeBoundingSphere();
+  return g;
+}
+
+/* — sea.js — */
+/* 以确定性画笔生成海面纹理与沿岸地形；运行时无外部贴图。 */
+function makeWater(cover){
+  const sheet=document.createElement('canvas');
+  sheet.width=1920;sheet.height=1080;
+  const g=sheet.getContext('2d');g.scale(1.5,1.5);
+  let seed=71509;
+  function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+  const rand=(a,b)=>a+(b-a)*rnd();
+  function line(x,y,u,v,c,w=1){
+    g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke();
+  }
+  function halo(x,y,r,c){
+    const t=g.createRadialGradient(x,y,0,x,y,r);t.addColorStop(0,c);t.addColorStop(1,'transparent');
+    g.fillStyle=t;g.fillRect(x-r,y-r,2*r,2*r);
+  }
+  function poly(points,c){
+    g.fillStyle=c;g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill();
+  }
+  const base=g.createLinearGradient(125,730,1030,-65);
+  for(const [n,c] of [[0,'#0a263b'],[.3,'#0b4054'],[.58,'#0f5062'],[.8,'#106073'],[1,cover?'#2b878c':'#1a6170']])base.addColorStop(n,c);
+  g.fillStyle=base;g.fillRect(0,0,1280,720);
+  halo(780,578,526,'#012239c9');halo(210,347,430,'#025c724d');
+  halo(860,96,360,cover?'#2ba194a8':'#2185856b');halo(1262,568,308,'#11847259');
+  const glow=g.createLinearGradient(680,0,1380,600);
+  glow.addColorStop(0,'#73c4c000');glow.addColorStop(.35,cover?'#83e0c560':'#8ae9de18');glow.addColorStop(1,'#62cabb00');
+  g.fillStyle=glow;g.fillRect(0,0,1280,720);
+  // 连续的微小色块比一张平面渐变更能表现俯视浪面。
+  for(let i=0;i<4900;i++){
+    const x=rand(-90,1330),y=rand(-24,744),w=rand(4,115),h=w*rand(.06,.28);
+    const z=Math.sin(x*.018+y*.026)*.14-.12;
+    poly([[x-w*.55,y-w*z*.55],[x-w*.08,y-h*.7],[x+w*.48,y+w*z*.48],[x+w*.04,y+h*.35]],rnd()>.48?'#69f4d709':'#00182610');
+  }
+  g.lineCap='round';
+  for(let i=0;i<17800;i++){
+    const x=rand(-12,1292),y=rand(-13,733),w=rand(1,22),v=Math.sin(x*.022+y*.042)*1.1;
+    const k=Math.exp(-Math.pow((x-1165+y*.72+v*32)/(80+y*.13),2))*(1.1-y/800);
+    const warm=rnd()<k*(cover?.83:.26);
+    g.globalAlpha=warm?rand(.13,.65):rand(.035,.14);
+    line(x,y,x+w,y-w*.11+v,warm?(rnd()>.5?'#ffe299':'#d9fff0'):rnd()>.45?'#68d9d8':'#001623',warm?rand(.75,2.25):rand(.5,1.35));
+  }
+  g.globalAlpha=1;
+  function rock(x,y,r){
+    const verts=Array.from({length:8},(_,i)=>{
+      const a=i*.785+rand(-.13,.13);return [x+r*rand(.65,1.34)*Math.cos(a),y+r*rand(.68,1.14)*Math.sin(a)]
+    });
+    poly(verts.map(([a,b])=>[x+(a-x)*1.14-4,y+(b-y)*1.15+6]),'#05152290');
+    poly(verts,'#112a35');
+    for(let i=0;i<8;i++)poly([verts[i],verts[(i+1)%8],[x+r*.14,y-r*.21]],['#193743','#132d37','#0f2635','#153341','#27464e','#37575b','#536a64','#2a4d53'][i]);
+    poly(verts.map(([a,b])=>[x+(a-x)*.53,y+(b-y)*.53-r*.19]),'#294951');
+    if(r>18)for(let i=0;i<7;i++){
+      const u=rand(-.38,.38)*r+x,b=rand(-.47,.16)*r+y;
+      poly([[u-2,b+4],[u-5,b-4],[u+2,b-6],[u+5,b+2]],rnd()>.4?'#25575a':'#38655f');
+    }
+  }
+  function shoal(x,y,l,scale){
+    g.save();g.translate(x,y);g.scale(scale,scale);
+    halo(0,0,l*1.35,'#079c89c0');
+    for(let i=0;i<160;i++){
+      const a=rand(0,6.283),d=rand(.83,1.37)*l,b=Math.cos(a)*d,h=Math.sin(a)*d*.57;
+      line(b,h,b-Math.sin(a)*13,h+Math.cos(a)*8,rnd()>.5?'#9df9e792':'#25bda778',rnd()*1.6);
+    }
+    for(let i=0;i<42;i++){
+      const a=rand(0,6.283),d=rand(.45,1.09)*l;rock(Math.cos(a)*d,Math.sin(a)*d*.54,rand(4,13));
+    }
+    for(let i=0;i<10;i++)rock((i/5-.92)*l,rand(-.18,.18)*l,rand(.21,.48)*l);
+    g.restore();
+  }
+  if(cover){
+    shoal(703,-21,122,1.19);shoal(1193,723,154,1.2);shoal(1332,450,100,1.1);shoal(170,58,212,.76);shoal(476,728,128,.9);
+  }else{
+    shoal(165,-28,89,.9);shoal(736,-36,114,.81);shoal(916,757,121,.9);shoal(277,750,87,.92);shoal(1303,26,69,.93);shoal(3,732,79,1);
+    // 出口隔离墩与泊位。装饰全部在通航带外。
+    for(let [x,y,s] of [[1216,92,1],[1216,601,1],[-2,77,1],[-6,630,1]]){
+      g.save();g.translate(x,y);g.scale(s,s);
+      g.fillStyle='#0317278c';g.fillRect(-4,2,90,25);g.fillStyle='#436372';g.fillRect(0,0,84,20);
+      for(let k=0;k<7;k++){
+        g.fillStyle=k%2?'#274754':'#2a4f59';g.fillRect(k*12,2,11,17);
+        g.fillStyle='#ffd588';g.fillRect(k*12+1,1,5,2);
+      }
+      halo(5,10,27,'#ffef9350');g.fillStyle='#ffda88';g.fillRect(3,7,5,6);g.restore();
+    }
+    g.lineWidth=.7;
+    for(let i=64;i<1280;i+=64)line(i,0,i,720,'#a8ffff0b',.8);
+    for(let i=40;i<720;i+=64)line(0,i,1280,i,'#a8ffff0b',.8);
+    for(let i=64;i<1280;i+=128)for(let j=40;j<720;j+=128){
+      line(i-3,j,i+3,j,'#d3fafa27',.8);line(i,j-3,i,j+3,'#d3fafa27',.8);
+    }
+    for(let m of HARBOR.marks){halo(m.x,m.y,m.r*1.9,'#022032bc')}
+    const channel=g.createLinearGradient(1160,0,1280,0);
+    channel.addColorStop(0,'#30fdcb00');channel.addColorStop(.3,'#52efbd19');channel.addColorStop(1,'#27c4bd52');
+    g.fillStyle=channel;g.fillRect(1160,113,120,481);
+  }
+  return sheet;
+}
+function buildFleet(canvas){
+  const T=window.THREE;
+  if(!T || T.REVISION!=='160')throw Error('缺少 Three.js r160。请完整解压，确认 index.html 与 three.min.js 同级。');
+  const gl=canvas.getContext('webgl2',{alpha:false,antialias:true,powerPreference:'high-performance'});
+  if(!gl)throw Error('此浏览器没有可用的 WebGL2 上下文。请检查硬件加速，换用支持 WebGL2 的桌面 Chrome 或 Edge。');
+  const renderer=new T.WebGLRenderer({canvas,context:gl,alpha:false,antialias:true});
+  renderer.outputColorSpace=T.SRGBColorSpace;
+  const W=1280,H=720,scene=new T.Scene();
+  const camera=new T.OrthographicCamera(0,W,H,0,.1,1000);
+  camera.position.z=500;camera.updateProjectionMatrix();camera.updateMatrixWorld(true);
+  const water=[false,true].map(c=>{
+    const tx=new T.CanvasTexture(makeWater(c));tx.colorSpace=T.SRGBColorSpace;
+    tx.minFilter=T.LinearFilter;tx.generateMipmaps=false;return tx;
+  });
+  const sea=new T.Mesh(new T.PlaneGeometry(W,H),new T.MeshBasicMaterial({map:water[0]}));
+  sea.position.set(W/2,H/2,-8);scene.add(sea);
+  const meshes=new Map(),objects=new Map();
+  const material=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide});
+  const flash=new T.MeshBasicMaterial({color:0xffffdd,side:T.DoubleSide});
+  const darkness=new T.MeshBasicMaterial({color:0x072233,side:T.DoubleSide});
+  function vessel(id,type,x,y,angle,scale=1,blink=false,z=0){
+    if(!meshes.has(type))meshes.set(type,fleetGeometry(T,type));
+    if(!objects.has(id)){
+      const a=new T.Mesh(meshes.get(type),material),shadow=new T.Mesh(meshes.get(type),darkness);
+      objects.set(id,{a,shadow});scene.add(a,shadow);
+    }
+    const {a,shadow}=objects.get(id);
+    shadow.visible=a.visible=true;
+    a.position.set(x,H-y,z);a.rotation.z=shadow.rotation.z=-angle;
+    a.scale.set(scale,scale,Math.min(2,scale));a.material=blink?flash:material;
+    shadow.position.set(x-2*scale,H-y-2.7*scale,-6);shadow.scale.set(scale*1.01,scale*1.01,.03);
+  }
+  function show(items,cover=false){
+    sea.material.map=water[Number(cover)];
+    for(const o of objects.values())o.a.visible=o.shadow.visible=false;
+    for(let i of items)vessel(...i);
+    renderer.render(scene,camera);
+  }
+  function unproject(x,y,rect){
+    const v=new T.Vector3(((x-rect.left)/rect.width)*2-1,1-((y-rect.top)/rect.height)*2,0).unproject(camera);
+    return [v.x,H-v.y];
+  }
+  function project(x,y,rect){
+    const v=new T.Vector3(x,H-y,0).project(camera);
+    return [rect.left+(v.x+1)*rect.width/2,rect.top+(1-v.y)*rect.height/2];
+  }
+  function resize(w,h){renderer.setSize(w,h,false);camera.updateProjectionMatrix()}
+  return {show,unproject,project,resize,renderer,camera,meshes};
+}
+
+/* — display.js — */
+/* 显示层只读取模拟，不决定碰撞、资源或胜负。 */
+function makeDisplay(canvas,hud){
+  const fleet=buildFleet(canvas),g=hud.getContext('2d'),D=HARBOR,F=Sea.F;
+  const mint='#86ffdd',green='#72f7d0',cream='#ffde9a',berry='#ff726c',warning='#ffb552',white='#efffff';
+  const tau=2*Math.PI,rand=i=>Math.abs(Math.sin(i*34.87)*4268.795)%1;
+  function fit(forceWidth){
+    const rect=hud.getBoundingClientRect(),density=Math.min(window.devicePixelRatio||1,2);
+    const w=forceWidth||Math.min(2400,Math.round(rect.width*density)),h=Math.round(w*9/16);
+    if(!w||!h)return;
+    if(hud.width!==w||hud.height!==h){hud.width=w;hud.height=h}
+    if(canvas.width!==w||canvas.height!==h)fleet.resize(w,h);
+  }
+  function line(x,y,u,v,color,w=1){
+    g.beginPath();g.strokeStyle=color;g.lineWidth=w;g.moveTo(x,y);g.lineTo(u,v);g.stroke();
+  }
+  function ring(x,y,r,c,w=1,a=0,b=tau){
+    g.beginPath();g.arc(x,y,r,a,b);g.strokeStyle=c;g.lineWidth=w;g.stroke();
+  }
+  function circle(x,y,r,c){
+    g.beginPath();g.arc(x,y,r,0,tau);g.fillStyle=c;g.fill();
+  }
+  function light(x,y,r,c){
+    const grad=g.createRadialGradient(x,y,0,x,y,r);grad.addColorStop(0,c);grad.addColorStop(1,'transparent');
+    g.fillStyle=grad;g.fillRect(x-r,y-r,r*2,r*2);
+  }
+  function text(t,x,y,c=white,size=14,align='center'){
+    g.textAlign=align;g.textBaseline='middle';
+    g.font='bold '+size+'px "Segoe UI","Microsoft YaHei",sans-serif';g.fillStyle=c;g.fillText(t,x,y);
+  }
+  function pill(x,y,w,h,color='#071c2beb'){
+    g.fillStyle=color;g.beginPath();g.roundRect(x-w/2,y-h/2,w,h,5);g.fill();
+  }
+  function point(x,y,angle,size,color,outline=true){
+    g.save();g.translate(x,y);g.rotate(angle);g.fillStyle=color;g.beginPath();
+    g.moveTo(size,0);g.lineTo(-size*.66,size*.74);g.lineTo(-size*.28,0);g.lineTo(-size*.66,-size*.74);g.closePath();
+    if(outline){g.strokeStyle='#072134';g.lineWidth=2.7;g.stroke()}g.fill();g.restore();
+  }
+  function shimmer(t,large){
+    g.save();
+    for(let i=0;i<(large?134:60);i++){
+      const phase=rand(i+52)*tau+t*2.1,y=rand(i+51)*705+7;
+      const x=1050+rand(i+3)*225-.8*y+Math.cos(phase)*7;
+      const strength=Math.max(0,Math.sin(phase))**4;
+      if(strength<.04)continue;
+      g.globalAlpha=strength*(large?.9:.48)*(1-y/880);
+      const w=rand(i+6)*8+2;
+      line(x-w,y,x+w,y-w*.1,'#fffdd0',1.3);
+      if(i%4===0){line(x,y-w*.5,x,y+w*.5,white,1.1);light(x,y,w*1.8,'#fffdbc8a')}
+    }
+    g.restore();
+  }
+  function foam(x,y,a,k,t,run,hero,c){
+    if(run<=0)return;
+    g.save();g.translate(x,y);g.rotate(a);g.scale(k,k);
+    const len=(hero?69:49)*run;
+    for(const d of [-1,1]){
+      for(let j=0;j<(hero?160:12);j++){
+        const u=(rand(j+19)+t*(.46+rand(j)*.26))%1;
+        const xx=-13-u*len,yy=d*(8+u*(6+rand(j+288)*(hero?13:9))+Math.sin(t*6+rand(j*8)*7)*1.6);
+        g.globalAlpha=(1-u)*(.2+rand(j+4)*.7);
+        line(xx,yy,xx-u*4-1,yy+d*u*.56,white,.15+rand(j+8)*.43);
+      }
+      g.globalAlpha=.85;
+      const cx=-18,cy=d*9.7;
+      const grad=g.createLinearGradient(cx,0,cx-17,0);grad.addColorStop(0,c);grad.addColorStop(1,'transparent');
+      line(cx,cy,cx-22,cy+d*1.3,grad,2.5);
+      light(cx-2,cy,6,c);
+    }
+    g.restore();
+  }
+  function clear(){
+    g.setTransform(hud.width/1280,0,0,hud.height/720,0,0);g.clearRect(0,0,1280,720);
+    g.lineCap='round';g.lineJoin='round';g.globalAlpha=1;
+  }
+  function cover(t){
+    const f=Math.sin(t*.65),z=Math.sin(t*.95),v=Math.cos(t*.74);
+    const list=[
+      ['c1','cargoA',734+f*6,147+v*5,-.41,2.32],
+      ['c2','cargoB',574+f*7,555+z*3,-.4,2.62],
+      ['c3','cargoC',1027+v*4,540+f*5,-.39,2.92],
+      ['ce1','hunt',1140+f*11,170+v*23,2.65,2.25],
+      ['ce2','trap',1213+v*7,375+f*21,3.04,1.65],
+      ['hero','player',848+z*7,343+f*6,-.44+f*.017,6.6]
+    ];
+    fleet.show(list,true);clear();shimmer(t,true);
+    for(let [id,type,x,y,a,k] of list){
+      const bad=type==='hunt'||type==='trap';
+      if(!bad)foam(x,y,a,k,t,1,true,id==='hero'?mint:cream);
+      if(bad){
+        light(x,y,48,'#ff4c3850');
+        for(let j=0;j<4;j++)ring(x,y,k*24,'#ff8a6faa',1.6,j*Math.PI/2+.4,j*Math.PI/2+.95);
+      }
+    }
+    const [, ,x,y,a]=list.at(-1);
+    g.save();g.translate(x,y);g.rotate(a);g.globalCompositeOperation='lighter';
+    for(let d of [-1,1]){
+      light(-129,71*d,50,'#00ffc57a');light(-120,70*d,19,'#08ffd88a');
+      light(67,d*34,17,'#ffae437c');
+    }
+    for(let j=0;j<2;j++){
+      const u=((t*.44+j*.5)%1),b=176+u*121;
+      g.globalAlpha=Math.sin(Math.PI*u);
+      line(b-27,-6,b+16,-6,'#22ffd773',7);line(b-26,-6,b+14,-6,'#eafff8',2.6);light(b+7,-6,18,'#15efbca1');
+    }
+    g.restore();
+    for(let i=0;i<12;i++)ring(x,y,218,'#9dffdf67',1.5,i*tau/12+.02,i*tau/12+.075);
+    for(let k=0;k<4;k++)ring(x,y,232,'#a1ffea63',1,k*Math.PI/2+.3,k*Math.PI/2+.65);
+  }
+  function navigation(s,t){
+    g.save();
+    for(const [i,c] of s.cargo.entries()){
+      if(c.mode!=='sea')continue;
+      g.beginPath();g.moveTo(c.x,c.y);
+      for(let [z,x,y] of D.routes[i].path)if(z>t)g.lineTo(x,y);
+      g.setLineDash([5,9]);g.lineDashOffset=-t*7;
+      g.strokeStyle=D.routes[i].color+'6c';g.lineWidth=1.6;g.stroke();g.setLineDash([]);
+      const [,x,y]=D.routes[i].path.at(-1);
+      circle(x,y,4,D.routes[i].color);ring(x,y,8,D.routes[i].color+'bc',1.5);
+      point(x+20,y,0,5,D.routes[i].color);
+    }
+    g.setLineDash([7,6]);line(1190,114,1190,594,'#99ffddaf',2);g.setLineDash([]);
+    for(let y of [116,591]){
+      light(1190,y,23,'#65ffd970');circle(1190,y,3.2,mint);
+    }
+    g.translate(1248,365);g.rotate(Math.PI/2);text('出 港  →',0,0,'#b7f5df',14);g.restore();
+    for(let m of s.marks){
+      const f=Math.sin(t*3+m.y);
+      light(m.x,m.y,m.r*(.84+f*.21),'#ffbd4c78');circle(m.x,m.y,m.r*.11,'#fff4cc');
+      ring(m.x,m.y,m.r+4,'#ffd78154',1.1);ring(m.x,m.y,m.r+5,'#ffeab289',1,t,t+1.3);
+    }
+    // 画出 2 秒内从边缘进入的威胁，出场点另有圈形标记。
+    for(let i=s.wave;i<D.waves.length;i++){
+      const [at,k,x,y]=D.waves[i],color=k==='H'?berry:warning;
+      if(at-t>2)break;
+      const dx=x-640,dy=y-360,v=Math.min(614/Math.abs(dx),329/Math.abs(dy));
+      point(640+v*dx,360+v*dy,Math.atan2(-dy,-dx),10,color);
+      ring(x,y,10+(at-t)*12,color+'a5',1.8);text('!',x,y,color,17);
+    }
+  }
+  function draw(s){
+    const t=s.tick/F,p=s.player,angle=Math.atan2(p.dirY,p.dirX);
+    const items=s.marks.map(m=>[m.id,'mark',m.x,m.y,0,m.r/30]);
+    for(let c of s.cargo)if(c.mode==='sea')items.push([c.id,'cargo'+c.id,c.x,c.y,Math.atan2(c.vy,c.vx),1.13,c.flash>4,12]);
+    for(let e of s.enemies)items.push([e.id,e.kind,e.x,e.y,Math.atan2(e.ay,e.ax),1.14,e.flash>4,25]);
+    if(p.hp>0)items.push(['P','player',p.x,p.y,angle,1.34,p.flash>4,39]);
+    fleet.show(items,false);clear();
+    const dawn=Sea.clamp((t-12)/65,0,1);
+    const grade=g.createLinearGradient(650,680,1100,-80);
+    grade.addColorStop(0,'#26488700');
+    grade.addColorStop(1,'rgba(255,208,97,'+(.21*dawn)+')');
+    g.fillStyle=grade;g.fillRect(0,0,1280,720);
+    shimmer(t,false);navigation(s,t);
+    const near=Sea.nearest(s);
+    if(p.hp>0){
+      g.setLineDash([3,9]);ring(p.x,p.y,D.power.range,near?'#96ffc388':'#a1d7ea2b',1.35);g.setLineDash([]);
+      foam(p.x,p.y,Math.atan2(p.vy,p.vx),1.28,t,Math.min(1,Math.hypot(p.vx,p.vy)/200),false,mint);
+      const [ux,uy]=[p.dirX,p.dirY];
+      point(p.x+ux*40,p.y+uy*40,angle,7.5,mint);
+      for(let i=0;i<4;i++)ring(p.x,p.y,30,mint,2,angle+i*tau/4+.43,angle+i*tau/4+1.14);
+      const [k,tx,ty]=s.inputs;
+      if(Math.hypot(tx-p.x,ty-p.y)>55){
+        const length=Math.max(45,Math.min(145,Math.hypot(tx-p.x,ty-p.y)-15));
+        const col=p.power>=4?'#c8fff8a6':'#ffbe819e';
+        g.setLineDash([3,6]);line(p.x+ux*50,p.y+uy*50,p.x+ux*length,p.y+uy*length,col,1.3);g.setLineDash([]);
+      }
+    }
+    for(let e of s.enemies){
+      const shade=e.kind==='hunt'?berry:warning;
+      if(e.wind){
+        const v=D.hostile[e.kind],x=e.x+e.ax*20,y=e.y+e.ay*20,d=v.v*D.hostile.shell.lifetime/F;
+        g.setLineDash([7,6]);line(x,y,e.x+e.ax*d,e.y+e.ay*d,shade+'cc',1.8);g.setLineDash([]);
+        ring(e.x,e.y,23,shade,2.5,-Math.PI/2,-Math.PI/2+tau*(1-e.wind/v.warn));
+        light(x,y,14,shade+'b0');
+      }
+      for(let j=0;j<D.hostile[e.kind].hp;j++){
+        const x=e.x-(D.hostile[e.kind].hp-1)*5+j*10;
+        line(x-3.6,e.y-26,x+3.6,e.y-26,'#0b1b2c',6);
+        line(x-3,e.y-26,x+3,e.y-26,j<e.hp?shade:'#603d42',3.4);
+      }
+    }
+    for(let [i,c] of s.cargo.entries())if(c.mode==='sea'){
+      const color=D.routes[i].color;
+      foam(c.x,c.y,Math.atan2(c.vy,c.vx),1.04,t,.57,false,'#e0feff9a');
+      ring(c.x,c.y,30,'#032c4099',5);
+      for(let j=0;j<4;j++)ring(c.x,c.y,30,j<c.shield?color:'#80a6b963',j<c.shield?2.75:1.8,j*Math.PI/2+.07,(j+1)*Math.PI/2-.07);
+      if(c===near){
+        line(p.x,p.y,c.x,c.y,'#82ffc971',2.3);
+        ring(c.x,c.y,35,'#9affdebd',1.5,t*2,t*2+4.5);
+      }
+      const labelY=c.y+(p.y<c.y&&Sea.dist(c,p)<86?47:-46);
+      pill(c.x,labelY,60,20);
+      text(c.id,c.x-18,labelY,color,14);
+      for(let j=0;j<5;j++)line(c.x-5+j*6,labelY-3,c.x-5+j*6,labelY+3,j<c.hp?(c.hp<=2?berry:white):'#466479',3.8);
+    }
+    for(let q of s.shots){
+      const a=q.friendly?mint:berry,b=q.friendly?white:'#ffe9a3';
+      const [dx,dy]=Sea.unit(q.dx,q.dy),k=q.friendly?22:13;
+      light(q.x,q.y,15,a+'70');line(q.x,q.y,q.x-dx*k,q.y-dy*k,a+'aa',q.friendly?5:6);
+      line(q.x,q.y,q.x-dx*k*.68,q.y-dy*k*.68,b,2.7);circle(q.x,q.y,q.friendly?3:4,b);
+    }
+    for(let e of s.effects){
+      const u=(s.tick-e.born)/e.duration,x=e.x,y=e.y;
+      g.save();g.globalAlpha=(1-u);
+      if(e.kind==='send'){
+        line(e.detail.x,e.detail.y,x,y,'#84fdda',6*(1-u));ring(x,y,31+u*26,mint,3);
+        text('补盾 +',x,y-56-u*13,mint,16);
+      }else if(e.kind==='safe'){ring(x,y,30+u*60,mint,3);text('离港',x,y-38-u*12,mint,19)}
+      else if(e.kind==='entry')ring(x,y,24+u*37,e.detail==='hunt'?berry:warning,2);
+      else if(e.kind==='spark')light(x,y,14,e.detail?mint:berry);
+      else{
+        const big=e.kind==='sink',col=e.kind==='block'?cream:e.detail?'#ff996c':'#ffe7a3';
+        const radius=big?52:23;
+        light(x,y,radius,col+'c2');ring(x,y,6+u*radius,col,2);
+        for(let k=0;k<(big?18:7);k++){
+          const a=k*2.4,d=radius*(.21+u)*(.57+rand(k)*.72);
+          line(x+Math.cos(a)*d,y+Math.sin(a)*d,x+Math.cos(a)*(d+5),y+Math.sin(a)*(d+5),k%2?white:col,2.1);
+        }
+      }
+      g.restore();
+    }
+    if(s.tick&&!s.result){
+      const [,x,y]=s.inputs,c=p.power>=4?white:cream;
+      for(let j=0;j<4;j++)ring(x,y,11,c,1.8,j*tau/4+.25,(j+1)*tau/4-.25);
+      circle(x,y,1.9,c);ring(x,y,12,'#0b273877',.8);
+    }
+    if(p.flash>0){g.strokeStyle='rgba(255,99,68,'+(p.flash*.073)+')';g.lineWidth=26;g.strokeRect(0,0,1280,720)}
+  }
+  return {fit,cover,draw,fleet};
+}
+
+/* — lab.js — */
+/* 验收台。只在独立实例上注入边界条件；示范回放从未改动的实战初态开始。 */
+const Lab=(()=>{
+  const G=Sea,D=G.D,stable=x=>JSON.stringify(x);
+  function start(key){return {key,tape:TAPES[key],s:G.create(),index:0}}
+  function advance(r){
+    const t=r.s.tick+1,inputs=r.tape.inputs;
+    while(inputs[r.index+1]&&inputs[r.index+1][0]<=t)r.index++;
+    G.step(r.s,inputs[r.index].slice(1));
+    return r.s;
+  }
+  function seek(r,t){
+    if(t<r.s.tick){r.s=G.create();r.index=0}
+    while(r.s.tick<t&&!r.s.result)advance(r);
+    return r.s;
+  }
+  function point(s){
+    return [s.tick,Math.round(s.player.x),Math.round(s.player.y),s.player.hp,s.player.power,s.kills,s.arrived,s.lost];
+  }
+  function capture(s,path){
+    return {hits:s.log.filter(r=>r[1]==='hit').map(([t,_,id,c,h,a])=>[t,id,c,h,a]),
+      events:s.log.filter(r=>['safe','sink','send','end'].includes(r[1])),path,out:G.summary(s)};
+  }
+  function delta(expected,actual){
+    const differences=[];
+    for(let field of ['hits','events','path']){
+      const a=expected[field],b=actual[field];
+      for(let i=0;i<Math.max(a.length,b.length);i++){
+        if(stable(a[i])!==stable(b[i])){
+          differences.push({field,index:i,tick:Math.min(a[i]?.[0]??Infinity,b[i]?.[0]??Infinity),expect:a[i]??null,actual:b[i]??null});break;
+        }
+      }
+    }
+    if(stable(expected.out)!==stable(actual.out))differences.push({field:'out',tick:Math.min(expected.out.tick,actual.out.tick),expect:expected.out,actual:actual.out});
+    return differences.sort((a,b)=>a.tick-b.tick)[0]||null;
+  }
+  // 与实战共用累积器。deltaSeconds 是上一帧至当前帧所经过的模拟秒数。
+  function frame(timer,deltaSeconds,next){
+    timer.credit+=deltaSeconds*D.hz;
+    while(timer.credit>=1-1e-8){
+      timer.credit-=1;
+      if(!next()){timer.credit=0;break}
+    }
+  }
+  function run(key,hz,present){
+    const r=start(key),path=[],timer={credit:0};let frames=0;
+    while(!r.s.result&&frames<D.limit*hz+2){
+      frame(timer,1/hz,()=>{
+        const s=advance(r);
+        if(s.tick%60===0||s.result)path.push(point(s));
+        return !s.result;
+      });
+      frames++;if(present)present(r.s,frames);
+    }
+    const actual=capture(r.s,path);
+    return {hz,frames,actual,firstDifference:delta(r.tape,actual),scores:score(r.s)};
+  }
+  const rules=[
+    ['R1','提前瞄准','弹道相对目标开火位置偏移超过合并半径，仍命中朝弹道移动的该艇。'],
+    ['R2','利用航标','敌弹先撞标。保持撞标时船位不变，按剩余寿命沿原射线再走至多 75 步会穿过己方。'],
+    ['R3a','断火回充','至少开火 1 次，随后停火且不输电，观察电量上升。'],
+    ['R3b','近距补盾','进入 114 范围，给受损货艇成功补盾一次。'],
+    ['R4','守住两船','有两艘货艇抵达出口，艇体耐久大于 0，航窗未关闭。']
+  ];
+  function score(s){
+    const evidence=[null,null,null,null,null];let fired=false;
+    for(const r of s.log){
+      if(r[1]==='shot'&&r[3]==='P')fired=true;
+      let i=({lead:0,cover:1,send:3})[r[1]];
+      if(fired&&r[1]==='charge'&&r[3]>r[2])i=2;
+      if(r[1]==='end'&&r[2]==='win')i=4;
+      if(i!==undefined&&!evidence[i])evidence[i]=r;
+    }
+    return rules.map(([id,title,rule],i)=>({id,title,rule,score:evidence[i]?1:0,at:evidence[i]?.[0]??null,evidence:evidence[i]}));
+  }
+  function verify(projection){
+    const cases=[],replays={};
+    function add(id,name,input,tick,expect,actual,first=null){
+      const pass=stable(expect)===stable(actual)&&!first;
+      cases.push({id,name,input,tick,expect,actual,pass,firstDifference:pass?null:(first||{tick,expect,actual})});
+    }
+    let s=G.create(),p=s.player;
+    const origin=[p.dirX,p.dirY];
+    G.step(s,[16,p.x+300,p.y]);
+    add('R1','正北转向正东','初态在艇首右侧 300 px 开火',s.tick,[0,-1,8.75,0,96],[...origin,s.shots[0]?.dx,s.shots[0]?.dy,p.power]);
+    G.step(s,[9,700,100]);
+    add('R1','斜移归一','W 与 D 同时按下 1 步，悬停在东北',2,[true,true,226],[p.x>264,p.y<360,G.round(Math.hypot(p.vx,p.vy))]);
+    const rects=[{left:28,top:67,width:1280,height:720},{left:9.5,top:88.75,width:923.2,height:519.3}];
+    if(projection)rects.push(projection.rect);
+    let errors=[];
+    if(projection)for(const rect of rects){
+      const m=D.marks[2],x=rect.left+rect.width*m.x/D.width,y=rect.top+rect.height*m.y/D.height;
+      const w=projection.unproject(x,y,rect),xy=projection.project(...w,rect);
+      errors.push(G.round(Math.max(Math.hypot(xy[0]-x,xy[1]-y),Math.hypot((w[0]-m.x)*rect.width/D.width,(w[1]-m.y)*rect.height/D.height))));
+    }
+    add('R1','反投影和缩放','在两个模拟矩形及当前画布上按 M3 的理论屏幕坐标反投影，误差 ≤1 CSS px',0,true,errors.length===3&&errors.every(e=>e<=1));
+    for(let [y,want] of [[0,5/16],[3,.5],[4,Infinity]]){
+      const hit=G.sweep(-8,y,16,0,3);
+      add('R2','相对扫掠 Δy='+y,'x 由 −8 到 8，合并半径 3',1,isFinite(want)?want:'miss',isFinite(hit)?hit:'miss');
+    }
+    add('R2','动体相向','弹 x=−5→5，目标 x=3→−3，半径分别 1 和 2',1,5/16,
+      G.hitTime({x:-5,y:0,dx:10,dy:0,r:1},{ox:3,oy:0,x:-3,y:0,r:2}));
+    add('R2','零相对速度','圆内已重叠即 0，圆外平行不碰',1,[0,true],[G.sweep(1,1,0,0,3),G.sweep(4,0,0,0,3)===Infinity]);
+    function lane(mark){
+      const w=G.create();w.tick=1;
+      w.marks=mark?[{id:'M',x:-1,y:0,r:2}]:[];
+      w.shots=[{id:1,source:'P',friendly:true,x:-8,y:0,r:1,damage:1,ttl:2,dx:16,dy:0}];
+      w.enemies=[{id:'E2',x:4,y:0,r:2,hp:3},{id:'E1',x:0,y:0,r:2,hp:3}];
+      G.impacts(w);
+      return [w.log[0]?.[3],w.log[0]?.[4],w.enemies[1]?.hp,w.enemies[0]?.hp,w.shots.length,w.log.length];
+    }
+    add('R2','航标遮挡','一枚脉冲依次经过 M、E1、E2，M 接触时刻 1/4',1,['M',.25,3,3,0,1],lane(true));
+    add('R2','先到先中','拿掉航标，两个目标按远到近存入，脉冲只能结算一次',1,['E1',.3125,2,3,0,1],lane(false));
+    s=G.create();s.player.power=3;G.step(s,[16,600,360]);
+    add('R3','低电量拒射','剩 3 电，按左键',1,[3,0],[s.player.power,s.shots.length]);
+    function supply(x,power,shield){
+      const a=G.create();a.player.x=x;a.player.power=power;a.cargo[1].shield=shield;
+      G.step(a,[32,470,360]);return [a.player.power,a.cargo[1].shield,a.log.filter(v=>v[1]==='send').length];
+    }
+    for(const [name,x,power,shield,expected] of [
+      ['封顶',132,10,3,[0,4,1]],['越界',264,10,3,[10,3,0]],['欠电',132,9,1,[9,1,0]],['满盾',132,10,4,[10,4,0]]
+    ])add('R3','供电'+name,'X='+x+'，B 护盾 '+shield+'，电量 '+power+'，按空格',1,expected,supply(x,power,shield));
+    s=G.create();s.player.x=132;G.step(s,[48,920,360]);
+    add('R3','操作优先级','在 B 旁同时按空格和左键',1,[90,4,0],[s.player.power,s.cargo[1].shield,s.shots.length]);
+    s=G.create();G.step(s,[16,710,350]);
+    for(let i=0;i<23;i++)G.step(s);
+    let e0=s.player.power;G.step(s);
+    add('R3','回充延迟','发射一枚，停用两键 23 步后再过 1 步',25,[96,96.4],[e0,s.player.power]);
+    s=G.create();s.player.hp=1;s.wave=D.waves.length;
+    while(!s.result&&s.tick<G.limit)G.step(s);
+    add('R4','两船离港','无敌艇边界夹具，护航艇耐久 1，按原路径从零走完两船',s.tick,[4620,2,1,'win'],[s.tick,s.arrived,s.player.hp,s.result]);
+    function lethal(targets){
+      const a=G.create();
+      for(const id of targets){
+        const c=id==='P'?a.player:a.cargo.find(c=>c.id===id);
+        c.hp=1;c.shield=0;
+        a.shots.push({x:c.x,y:c.y,dx:0,dy:1,id:++a.seq,ttl:2,source:'E0',friendly:false,r:5,damage:1});
+      }
+      return G.step(a);
+    }
+    s=lethal(['A','C']);let was=stable(s);
+    for(let j=0;j<60;j++)G.step(s,[24,850,400]);
+    add('R4','两船沉没并冻结','A、C 分别只剩 1 耐久，各中一弹。之后右移射击 60 步',s.tick,['loss',2,1,5399,true],[s.result,s.lost,s.tick,s.remaining,was===stable(s)]);
+    s=lethal(['P']);add('R4','护航艇沉没','耐久 1，受到一次命中',s.tick,['loss',0],[s.result,s.player.hp]);
+    s=G.create();s.remaining=0;s.tick=G.limit;G.finish(s);
+    add('R4','超时兜底','只测试终局判定，剩余步数置 0，离港 0',s.tick,['loss','航窗关闭'],[s.result,s.reason]);
+    // 同一回放只在拦截前一步撤下一座标。对比该枚弹的实际归宿，不把静态射线评分当成必然伤害。
+    const blockCase=keep=>{
+      const r=start('miss');seek(r,672);
+      if(!keep)r.s.marks=r.s.marks.filter(m=>m.id!=='M1');
+      seek(r,732);const h=r.s.log.find(e=>e[1]==='hit'&&e[2]===26);
+      return h?[h[0],h[3]]:null;
+    };
+    add('R2','掩体实战对照','失守回放到第 672 步，仅在对照组撤去 M1。保持后续输入，跟踪敌弹 #26',723,[[673,'M1'],[723,'B']],[blockCase(true),blockCase(false)]);
+    const input={keys:24,held:true};s=G.create();G.step(s,[input.keys,880,360]);G.interrupt(s,input);
+    const frozen=stable(s);G.step(s,[24,880,360]);
+    add('R5','中断清键','移动开火时触发与失焦共用的中断，尝试再走 1 步',1,[0,false,true,true],[input.keys,input.held,s.paused,frozen===stable(s)]);
+    s.paused=false;for(let i=0;i<60;i++)G.step(s,[input.keys,880,360]);
+    add('R5','无按键恢复','恢复后不按键持续 60 步，只有最初一枚己方发射事件',s.tick,1,s.log.filter(r=>r[1]==='shot'&&r[3]==='P').length);
+    s=G.create();
+    add('R5','重开','恢复初态并核对三船起点、计时、弹量与电量',0,[0,100,0,0,0,5400,[[136,177],[76,360],[121,549]]],[s.tick,s.player.power,s.arrived,s.lost,s.shots.length,s.remaining,s.cargo.map(c=>[c.x,c.y])]);
+    for(const k of Object.keys(TAPES)){
+      const r30=run(k,30),r60=run(k,60),gold=TAPES[k];
+      const divergence=r30.firstDifference||r60.firstDifference||delta(r30.actual,r60.actual);
+      const expect=[gold.out.result,gold.out.tick,gold.hits.length,true];
+      const actual=[r60.actual.out.result,r60.actual.out.tick,r60.actual.hits.length,!divergence];
+      add('R2/R4','跨帧率 · '+gold.label,'同一输入按 30 / 60 逻辑绘制节奏全程重放，逐条比对命中编号、步号、状态与终局',gold.out.tick,expect,actual,divergence);
+      replays[k]={input:gold.inputs,expected:{hits:gold.hits,events:gold.events,path:gold.path,out:gold.out},r30,r60};
+    }
+    return {title:D.title,edition:D.edition,engine:typeof THREE==='object'?THREE.REVISION:null,
+      hz:D.hz,pass:cases.every(x=>x.pass),passed:cases.filter(x=>x.pass).length,total:cases.length,
+      firstDifference:cases.find(x=>!x.pass)?.firstDifference??null,projectionErrorCSS:errors,
+      cases,replays};
+  }
+  return {start,advance,seek,point,capture,delta,frame,run,rules,score,verify};
+})();
+
+/* — main.js — */
+/* 交互与验收界面。所有数据均停留在本机。 */
+const $=id=>document.getElementById(id);
+const ui=document.querySelector('main'),sheet=$('sheet'),board=$('stage');
+const art=(()=>{
+  try{return makeDisplay($('ocean'),$('overlay'))}
+  catch(err){
+    $('issue').textContent=err.message+'\n\n请使用随包的 three@0.160.1 官方发行文件及 LICENSE。详见 README.md。';
+    $('issue').hidden=false;
+    for(const el of document.querySelectorAll('button'))el.disabled=true;
+    return null;
+  }
+})();
+if(art)boot();
+function boot(){
+  const G=Sea,D=G.D,clock={credit:0},ctrl={keys:0,held:false,x:D.player.x,y:0,client:null};
+  const modeNames={intro:'航前准备',game:'护航中',replay:'回放'};
+  let mode='intro',session=G.create(),replay=null,playing=false,labReport=null,last=0,lastCover=-1;
+  let interruptions=[],inputTape=[],dirty=true;
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const current=()=>mode==='replay'?replay.s:session;
+  const isLive=()=>mode==='game'&&!session.result&&!session.paused&&!sheet.open;
+  const maskNames=['W','A','S','D','左键','空格'];
+  const keysText=k=>maskNames.filter((v,i)=>k&(1<<i)).join(' + ')||'松开';
+  const trigger=(label,run,primary=false)=>{
+    const b=document.createElement('button');b.textContent=label;b.type='button';if(primary)b.className='primary';
+    b.onclick=run;return b;
+  };
+  const write=(id,txt)=>{const e=$(id);if(e.textContent!==String(txt))e.textContent=txt};
+  const num=n=>String(n).padStart(2,'0');
+  const time=steps=>num(Math.floor(steps/3600))+':'+num(Math.floor(steps/60)%60);
+  function syncAim(x,y){
+    ctrl.client=[x,y];const r=board.getBoundingClientRect();
+    const [u,v]=art.fleet.unproject(x,y,r);
+    ctrl.x=G.clamp(u,0,D.width);ctrl.y=G.clamp(v,0,D.height);
+  }
+  function resize(){
+    art.fit();if(ctrl.client)syncAim(...ctrl.client);dirty=true;
+  }
+  const drop=()=>{
+    ctrl.keys=0;ctrl.held=false;ctrl.taps=0;
+    if(ctrl.pointer!==undefined&&board.hasPointerCapture(ctrl.pointer))board.releasePointerCapture(ctrl.pointer);
+    ctrl.pointer=undefined;
+  };
+  function clockReset(){clock.credit=0;last=performance.now();dirty=true}
+  function pause(reason='manual'){
+    if(mode==='replay'){playing=false;clockReset();update();return}
+    if(mode!=='game'||session.result||session.paused)return;
+    const before=ctrl.keys|(ctrl.held?16:0);
+    G.interrupt(session,ctrl);drop();
+    interruptions.push({tick:session.tick,reason,before,after:ctrl.keys|(ctrl.held?16:0)});
+    clockReset();update();
+  }
+  function resume(){
+    if(mode!=='game'||session.result||sheet.open)return;
+    drop();session.paused=false;clockReset();update();
+  }
+  function begin(){
+    if(sheet.open)sheet.close();
+    drop();Object.assign(ctrl,{x:D.player.x,y:0,client:null});
+    mode='game';session=G.create();replay=null;playing=false;interruptions=[];inputTape=[];
+    document.activeElement?.blur();clockReset();update();
+  }
+  function menu(){
+    drop();mode='intro';replay=null;playing=false;session=G.create();inputTape=[];interruptions=[];clockReset();update();
+  }
+  function update(){
+    const game=mode==='game',intro=mode==='intro',r=mode==='replay',s=current();
+    ui.className=intro?'intro':r?'review':'';
+    board.classList.toggle('live',isLive());
+    $('welcome').hidden=!intro;$('readout').hidden=$('dash').hidden=intro;
+    $('pause').hidden=!game||!!s.result;$('transport').hidden=!r;
+    $('hold').hidden=!game||(!s.paused&&!s.result);
+    write('pause',s.paused?'继续':'暂停');
+    write('stateText',game&&s.result?'任务结束':game&&s.paused?'已暂停':modeNames[mode]);
+    if(!$('hold').hidden){
+      const done=!!s.result;
+      write('holdType',done?'任务结算　 /　'+time(s.tick):'已冻结航道　 /　'+time(s.tick));
+      write('holdTitle',done?(s.result==='win'?'船队已离港':s.reason):'航行暂停');
+      write('holdDesc',done?
+        '离港 '+s.arrived+' 艘　损失 '+s.lost+' 艘　击退 '+s.kills+' 名猎手\n'+
+        (s.result==='win'?'护航艇剩余耐久 '+s.player.hp+'，成功守住航线。':'优先处理红色猎手，松开射击和供电回充。'):
+        '计时、弹道和船队均已暂停。\n恢复后需重新按键，才会移动、开火或补盾。');
+      $('holdActions').replaceChildren(...(done?[trigger('重新护航',begin,true)]:[trigger('继续护航',resume,true),trigger('重开',begin)]),
+        trigger('本局评分',scoreSheet),trigger('主界面',menu));
+    }
+    if(r)write('play',playing?'暂停':s.result?'重播':'播放');
+    resize();
+  }
+  function segments(id,max){
+    $(id).replaceChildren(...Array.from({length:max},()=>document.createElement('i')));
+  }
+  segments('battery',20);segments('heart',8);
+  for(let c of D.routes){
+    const box=document.createElement('div');box.className='cargo';box.style.setProperty('--c',c.color);
+    box.innerHTML='<div class="itemline"><b>'+c.id+'</b>'+c.name+'<small id="hp'+c.id+'"></small></div><div class="shields" id="sh'+c.id+'"><span></span><span></span><span></span><span></span></div>';
+    $('ships').append(box);
+  }
+  function bars(id,n){const list=$(id).children;for(let i=0;i<list.length;i++)list[i].classList.toggle('on',i<n)}
+  function status(s){
+    const p=s.player,sec=Math.ceil(s.remaining/60);
+    board.dataset.tick=s.tick;
+    $('readout').className=p.y<90?(p.x<235?'left':p.x>1045?'right':'low'):'';
+    write('time',num(Math.floor(sec/60))+':'+num(sec%60));write('goal',s.arrived+' / 2');
+    write('fallen',s.lost?'　损失 '+s.lost:'');
+    write('power',Math.floor(p.power));write('hp',p.hp+' / 8');
+    write('powerHint',s.result||s.paused?'':s.inputs[0]&32?'供电优先':s.inputs[0]&16?'射击':p.power>=100?'已充满':s.tick-p.last>=24?'回充中':'蓄能');
+    $('power').classList.toggle('warn',p.power<10);
+    bars('battery',Math.floor(p.power/5));bars('heart',p.hp);
+    for(const c of s.cargo){
+      const k='hp'+c.id;
+      write(k,c.mode==='safe'?'已离港':c.mode==='lost'?'沉没':'艇体 '+c.hp);
+      $(k).className=c.mode==='safe'?'safe':c.hp<=2?'warn':'';
+      bars('sh'+c.id,c.mode==='sea'?c.shield:0);
+    }
+    const neighbour=G.nearest(s),held=s.inputs[0];
+    const msg=s.result?(s.result==='win'?'完成护航':s.reason):
+      p.power<4?'电量不足 · 松开左键与空格':
+      held&32&&p.power<10?'供电需要 10 电量':
+      s.effects.some(e=>e.kind==='send')?'已为友艇补盾':
+      neighbour?'空格 · 给 '+neighbour.id+' 补盾　−10 电量':
+      held&32?'靠近缺盾货艇 · 范围 114':
+      s.tick<145?'挡住猎手，护送至少两艘货艇到右侧出口':
+      s.tick>4020&&!s.arrived&&s.cargo[0].mode==='sea'?'首船即将离港':'';
+    write('banner',msg);
+  }
+  function eventText(r){
+    if(!r)return '起始状态';
+    const v={lead:'提前量',cover:'航标掩护',send:'补盾',end:'终局',hit:'命中',sink:'沉没',lock:'锁定',shot:'发射',spawn:'来袭',charge:'回充',safe:'离港'};
+    return '第 '+r[0]+' 步 '+v[r[1]]+' '+r.slice(2,4).join(' › ');
+  }
+  function replayHud(){
+    const s=replay.s,[k,x,y]=s.inputs;
+    write('tick',s.tick+' / '+replay.tape.out.tick);
+    $('seek').value=s.tick;$('back').disabled=!s.tick;$('step').disabled=$('next').disabled=!!s.result;
+    const e=s.log.at(-1);
+    write('transportNote',keysText(k)+'　瞄准 ('+Math.round(x)+', '+Math.round(y)+')　最近事件　'+eventText(e));
+    write('play',playing?'暂停':s.result?'重播':'播放');
+  }
+  function openTape(k,tick=0){
+    if(sheet.open)sheet.close();
+    if(mode==='game'&&!session.result)pause();
+    drop();mode='replay';replay=Lab.start(k);playing=false;
+    $('seek').max=replay.tape.out.tick;write('tapeName',replay.tape.label);
+    Lab.seek(replay,tick);clockReset();update();
+  }
+  function jump(t){
+    playing=false;Lab.seek(replay,G.clamp(t,0,replay.tape.out.tick));clockReset();replayHud();
+  }
+  function tapePlay(){
+    if(replay.s.result)jump(0);playing=!playing;clockReset();replayHud();
+  }
+  function leaveTape(){
+    playing=false;replay=null;
+    mode=session.paused||session.result?'game':'intro';clockReset();update();
+  }
+  $('seek').oninput=()=>jump(Number($('seek').value));
+  $('back').onclick=()=>jump(replay.s.tick-1);$('step').onclick=()=>jump(replay.s.tick+1);
+  $('play').onclick=tapePlay;$('leave').onclick=leaveTape;$('tapeScore').onclick=scoreSheet;
+  $('next').onclick=()=>{
+    let n=replay.s.log.length,t=replay.s.tick;
+    do{Lab.advance(replay)}while(replay.s.log.length===n&&!replay.s.result&&replay.s.tick<t+300);
+    jump(replay.s.tick);
+  };
+  function openSheet(title){
+    if(!sheet.open){pause('panel');drop();sheet.showModal()}
+    write('sheetTitle',title);$('contents').replaceChildren();sheet.scrollTop=0;
+    dirty=true;
+  }
+  function actions(...buttons){
+    const row=document.createElement('div');row.className='actions';row.append(...buttons);$('contents').append(row);
+  }
+  function add(tag,txt){
+    const v=document.createElement(tag);v.textContent=txt;$('contents').append(v);return v;
+  }
+  function save(filename,obj){
+    const data=typeof obj==='string'?obj:JSON.stringify(obj,null,2);
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json;charset=utf-8'}));
+    a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),15000);
+  }
+  function starter(){
+    save('first-light-start.json',{...D,initial:G.create(),format:{route:'[秒,x,y]',wave:'[秒,H 或 T,x,y,预定目标]',shape:'局部原点居中，+X 为艇首'}});
+  }
+  function table(head,rows){
+    const t=document.createElement('table');
+    for(const [i,row] of [head,...rows].entries()){
+      const tr=document.createElement('tr');
+      for(const v of row){const cell=document.createElement(i?'td':'th');cell.textContent=v;tr.append(cell)}
+      t.append(tr);
+    }
+    $('contents').append(t);
+  }
+  function manual(){
+    openSheet('任务指南');
+    add('h3','逆向通航 · 90 秒航窗');
+    add('p','驾驶带青色箭头的护航艇，护送 A、B、C 穿过交叉航道，进入右侧绿线。B 出发时缺两格护盾。至少两艘离港且你仍存活即胜。失去两艘、护航艇耐久归零或超时即败。');
+    table(['操作','效果与代价'],[
+      ['W A S D','移动。斜向不加速。鼠标控制艇首，移动和瞄准相互独立。'],
+      ['左键','按住每 10 步发射一枚脉冲，耗 4 电量。瞄向目标运动方向的前方。'],
+      ['空格','在虚线圈内为最近的缺盾艇补 2 格，耗 10 电量，最多 4 格。长按可连续供电，间隔 33 步。与开火同时按时只供电。'],
+      ['松开两键','距上次实际耗电达到 24 步后，每秒恢复 24 电量。空电或无有效目标时，长按也不会回充。'],
+      ['Esc / P','暂停或继续。失去焦点会清除按键，回到窗口后手动继续。暂停或结算后 R 重开。']
+    ]);
+    add('h3','识别水面信号');
+    add('p','红色双叉艇追击当前船位，琥珀色三角艇抢占未来航线。闪线显示敌人的锁定方向，线亮后立即横移。黑黄航标能挡住双方弹药，护航艇无法穿过。边缘箭头提示即将出现的敌人。');
+    add('p','货艇周围的四段光环表示护盾，字母旁的短条表示艇体耐久。弹药先破盾，再伤艇体。补盾不能修复艇体。友军弹药不会误伤。');
+    add('h3','Agent 试玩路线');
+    add('p','开局按 A 靠近 B，进圈后按空格。放开空格，向北侧红艇行进方向前方短点射。退到黑黄航标后观察一次拦截，再停火回充。中段跟随最弱货艇，末段留在出口附近，重点保住 A 和 B。');
+    actions(trigger('查看评分',scoreSheet,true),trigger('导出起始素材',starter),trigger('校验 R1–R5',checks),trigger('选择回放',tapes));
+  }
+  function scoreSheet(){
+    openSheet('Agent 试玩 · 五项评分');
+    const s=current(),scores=Lab.score(s);
+    add('p',(mode==='intro'?'尚未开局':mode==='replay'?'回放 · '+replay.tape.label:'手动护航')+'　'+s.tick+' 步　得分 '+scores.reduce((n,o)=>n+o.score,0)+' / 5。只计本次实际出现的事件，每项最多 1 分。');
+    table(['编号','达标条件','得分','证据'],scores.map(o=>[o.id+' '+o.title,o.rule,o.score,o.at?'第 '+o.at+' 步':'未触发']));
+    add('p','R5 单独核对失焦、暂停和重开，不额外计分。R2 计静态射线被挡，目标随后仍可能移动。校验页另提供撤掉航标的实战对照。');
+    if(mode==='replay')add('p','回放记录含截至当前步的命中与关键事件对照。要对比两种完整绘制节奏，请点校验并导出校验 JSON。');
+    actions(trigger('导出本局记录',()=>{
+      const records=mode==='replay'?replay.tape.inputs.filter(r=>r[0]<=s.tick):(mode==='game'?inputTape:[]);
+      let comparison=null;
+      if(mode==='replay'){
+        const cut=a=>a.filter(row=>row[0]<=s.tick);
+        const expected={hits:cut(replay.tape.hits),events:cut(replay.tape.events),path:[],out:s.result?replay.tape.out:null};
+        const actual=Lab.capture(s,[]);if(!s.result)actual.out=null;
+        comparison={through:s.tick,expected,actual,firstDifference:Lab.delta(expected,actual)};
+      }
+      save('first-light-play.json',{source:mode==='replay'?replay.key:mode,controls:D.controls,inputs:records,summary:G.summary(s),scores,events:s.log,interruptions:mode==='game'?interruptions:[],comparison});
+    },true),trigger('操作指南',manual),trigger('校验',checks));
+  }
+  function tapeButtons(){
+    actions(trigger('通关 · 晨光归港',()=>openTape('rescue'),true),trigger('失守 · 防线失守',()=>openTape('miss')));
+  }
+  function tapes(){
+    openSheet('选择回放');
+    add('p','两段预录键鼠输入都从同一初态开始。打开后按 +1 或方向键逐步检查，也可拖动滑块。每次模拟步长为 1/60 秒。退出回放后可继续原局。');
+    tapeButtons();
+    add('h3','定位实战证据');
+    actions(...[['rescue',25,'近距补盾'],['rescue',113,'松键回充'],['rescue',960,'提前命中'],['miss',673,'航标挡弹'],['rescue',4620,'两船离港']].map(([k,t,name])=>trigger(name+' · '+t,()=>openTape(k,t))));
+    if(mode!=='intro')actions(trigger('当前画面评分',scoreSheet));
+  }
+  function checks(){
+    openSheet('可执行校验 · R1–R5');
+    const r=board.getBoundingClientRect();
+    labReport=Lab.verify({unproject:art.fleet.unproject,project:art.fleet.project,rect:{left:r.left,top:r.top,width:r.width,height:r.height}});
+    labReport.viewport={width:r.width,height:r.height,devicePixelRatio:window.devicePixelRatio};
+    const a=labReport;
+    add('h3',(a.pass?'全部通过':'发现偏差')+'　'+a.passed+' / '+a.total+'　·　Three.js r'+a.engine+'　WebGL2');
+    add('p','30 / 60 逻辑绘制节奏各走完两局，比较每次命中、每秒状态与结局。回放基线来自预录输入。边界校验使用独立测试局，不会改动实战。');
+    actions(trigger('导出校验 JSON',()=>save('first-light-verification.json',a),true),trigger('起始素材 JSON',starter),trigger('本局评分',scoreSheet));
+    tapeButtons();
+    for(const [id,title] of [['R1','指向与移动'],['R2','扫掠、遮挡与回放'],['R3','电量与补盾'],['R4','胜负与冻结'],['R5','失焦与重开']]){
+      const group=a.cases.filter(o=>o.id.split('/').includes(id));
+      const d=add('details',''),h=document.createElement('summary');
+      h.textContent=(group.every(o=>o.pass)?'通过　':'失败　')+id+'　'+title+'　('+group.length+' 项)';
+      d.append(h);d.open=!group.every(o=>o.pass);
+      const pre=document.createElement('pre');
+      pre.textContent=group.map(o=>(o.pass?'✓ ':'× ')+o.name+' · 第 '+o.tick+' 步\n'+o.input+'\n预期 '+JSON.stringify(o.expect)+'　实际 '+JSON.stringify(o.actual)+'\n首个偏差 '+(o.pass?'无':JSON.stringify(o.firstDifference))).join('\n\n');
+      d.append(pre);
+    }
+    add('p','R2/R4 的两段回放同时核对拦截与胜负，总数按唯一用例计。屏幕反投影最大误差 '+Math.max(...a.projectionErrorCSS)+' CSS px。');
+  }
+  $('start').onclick=begin;$('manual').onclick=manual;$('tapes').onclick=tapes;$('checks').onclick=checks;
+  $('pause').onclick=()=>session.paused?resume():pause();$('close').onclick=()=>sheet.close();
+  sheet.addEventListener('close',()=>{clockReset();update()});
+  board.addEventListener('pointermove',e=>{if(isLive())syncAim(e.clientX,e.clientY)});
+  board.addEventListener('pointerdown',e=>{
+    if(!isLive()||e.button!==0)return;
+    e.preventDefault();document.activeElement?.blur();syncAim(e.clientX,e.clientY);
+    ctrl.pointer=e.pointerId;board.setPointerCapture(e.pointerId);ctrl.held=true;ctrl.taps|=16;
+  });
+  function release(e){
+    if(e.pointerId===ctrl.pointer){if(e.type==='pointercancel')ctrl.taps&=~16;ctrl.held=false;ctrl.pointer=undefined}
+  }
+  for(const name of ['pointerup','pointercancel','lostpointercapture'])window.addEventListener(name,release);
+  const binding={KeyW:1,KeyA:2,KeyS:4,KeyD:8,Space:32};
+  window.addEventListener('keydown',e=>{
+    if(sheet.open||e.ctrlKey||e.metaKey||e.altKey)return;
+    const k=e.code;
+    if(mode==='intro'&&k==='Enter'&&!e.repeat&&e.target.tagName!=='BUTTON'){e.preventDefault();begin();return}
+    if(mode==='replay'){
+      if(k==='Escape'){leaveTape();return}
+      if(['Space','ArrowLeft','ArrowRight'].includes(k)){
+        e.preventDefault();if(k==='Space'){if(!e.repeat)tapePlay()}else jump(replay.s.tick+(k==='ArrowLeft'?-1:1));
+      }
+      return;
+    }
+    if(mode!=='game')return;
+    if(k==='Escape'||k==='KeyP'){
+      e.preventDefault();if(!e.repeat&&!session.result)session.paused?resume():pause();return;
+    }
+    if((session.result||session.paused)&&k==='KeyR'&&!e.repeat){begin();return}
+    if(isLive()&&binding[k]){e.preventDefault();if(!e.repeat){ctrl.keys|=binding[k];if(k==='Space')ctrl.taps|=32}}
+  });
+  window.addEventListener('keyup',e=>{if(binding[e.code])ctrl.keys&=~binding[e.code]});
+  window.addEventListener('blur',()=>pause('blur'));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause('hidden');else clockReset()});
+  window.addEventListener('resize',resize);
+  new ResizeObserver(resize).observe(board);
+  $('ocean').addEventListener('webglcontextlost',e=>{
+    e.preventDefault();pause();$('issue').hidden=false;write('issue','图形设备暂时不可用，航行已暂停。');
+  });
+  $('ocean').addEventListener('webglcontextrestored',()=>{$('issue').hidden=true;resize()});
+  function increment(){
+    if(mode==='replay'){
+      if(!playing)return false;
+      Lab.advance(replay);if(replay.s.result)playing=false;return playing;
+    }
+    // 极短点按也占一个输入步；暂停时清空未消费的点按，不会补发。
+    const a=[ctrl.keys|ctrl.taps|(ctrl.held?16:0),ctrl.x,ctrl.y];
+    ctrl.taps=0;
+    if(!inputTape.length||a.some((q,i)=>inputTape.at(-1)[i+1]!==q))inputTape.push([session.tick+1,...a]);
+    G.step(session,a);
+    if(session.result){drop();update();return false}
+    return true;
+  }
+  function draw(ts){
+    const elapsed=last?G.clamp((ts-last)/1000,0,.25):0;last=ts;
+    if(mode==='intro'){
+      if(dirty||(!sheet.open&&!motion.matches&&ts-lastCover>41)){
+        art.cover(motion.matches?1:ts/1000);lastCover=ts;dirty=false;
+      }
+    }else{
+      if(isLive()||mode==='replay'&&playing){
+        Lab.frame(clock,elapsed,increment);dirty=true;
+      }
+      if(dirty){
+        const s=current();art.draw(s);status(s);if(mode==='replay')replayHud();dirty=false;
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  update();requestAnimationFrame(draw);
+}
+</script>
+</body></html>

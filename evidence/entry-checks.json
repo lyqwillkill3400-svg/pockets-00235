@@ -1,0 +1,24 @@
+[
+  {
+    "product": "Edg/159.0.4402.78",
+    "entry": "negative, missing three.min.js",
+    "message": "缺少 Three.js r160。请完整解压，确认 index.html 与 three.min.js 同级。\n\n请使用随包的 three@0.160.1 官方发行文件及 LICENSE。详见 README.md。",
+    "disabledStart": true,
+    "expectedLoadFailures": 1,
+    "actualLoadFailures": 1
+  },
+  {
+    "product": "Edg/159.0.4402.78",
+    "entry": "modular.html",
+    "title": "全部通过　27 / 27　·　Three.js r160　WebGL2",
+    "firstReplayStep": true,
+    "externalRequests": 0
+  },
+  {
+    "product": "Chrome/159.0.8154.112",
+    "entry": "modular.html",
+    "title": "全部通过　27 / 27　·　Three.js r160　WebGL2",
+    "firstReplayStep": true,
+    "externalRequests": 0
+  }
+]

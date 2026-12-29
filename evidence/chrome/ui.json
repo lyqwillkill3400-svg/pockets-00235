@@ -1,0 +1,452 @@
+{
+  "browser": "chrome",
+  "utc": "2026-12-29T04:39:13.550Z",
+  "indexSha256": "53c78d2a34b0ba13f6356f04b38be8b0e1cc7d90ecb73ed5e1d0c5ed155bd0a6",
+  "engineSha256": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa",
+  "mode": "file · HTTP(S) blocked · fresh profile",
+  "checks": [
+    {
+      "name": "Startup · Three r160 WebGL2 · orthographic",
+      "ok": true,
+      "data": {
+        "version": "160",
+        "webgl2": true,
+        "orthographic": true,
+        "triangles": 4178
+      }
+    },
+    {
+      "name": "Original npm dependency",
+      "ok": true,
+      "data": {
+        "bytes": 669884
+      }
+    },
+    {
+      "name": "R1–R5 executable suite and record",
+      "ok": true,
+      "data": {
+        "passed": 27,
+        "total": 27,
+        "projection": [
+          0,
+          0,
+          0
+        ],
+        "firstDifference": null
+      }
+    },
+    {
+      "name": "Separate starting materials",
+      "ok": true,
+      "data": {
+        "routes": 3,
+        "marks": 5,
+        "waves": 32
+      }
+    },
+    {
+      "name": "R1 · short left click faces east",
+      "ok": true,
+      "data": [
+        [
+          8,
+          "shot",
+          1,
+          "P",
+          264,
+          360,
+          8.75,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "R1 · real pointer + resize + DPR, M3 within 1 CSS pixel",
+      "ok": true,
+      "data": {
+        "before": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "page": 900,
+          "rect": {
+            "x": 97.78125,
+            "y": 70,
+            "width": 1244.4375,
+            "height": 699.984375,
+            "top": 70,
+            "right": 1342.21875,
+            "bottom": 769.984375,
+            "left": 97.78125
+          }
+        },
+        "after": {
+          "width": 1152,
+          "height": 768,
+          "dpr": 1.25,
+          "page": 768,
+          "rect": {
+            "x": 41.78125,
+            "y": 57,
+            "width": 1068.4375,
+            "height": 600.984375,
+            "top": 57,
+            "right": 1110.21875,
+            "bottom": 657.984375,
+            "left": 41.78125
+          }
+        },
+        "errors": [
+          0.000024498686800647226,
+          0.000014241536405279476
+        ],
+        "measurements": [
+          {
+            "tick": 1,
+            "x": 264,
+            "y": 0
+          },
+          {
+            "tick": 7,
+            "x": 602.0000251117474,
+            "y": 360
+          },
+          {
+            "tick": 8,
+            "x": 602.0000251117474,
+            "y": 360
+          },
+          {
+            "tick": 9,
+            "x": 602.0000251117474,
+            "y": 360
+          },
+          {
+            "tick": 20,
+            "x": 682.9999748882528,
+            "y": 360.9999979073193
+          },
+          {
+            "tick": 29,
+            "x": 862.5968119333141,
+            "y": 436.0418819709851
+          },
+          {
+            "tick": 42,
+            "x": 683.0000000000001,
+            "y": 360.9999829381484
+          }
+        ]
+      }
+    },
+    {
+      "name": "Clean desktop viewport",
+      "ok": true,
+      "data": {
+        "w": 1366,
+        "h": 768,
+        "page": 768
+      }
+    },
+    {
+      "name": "R3 · move left and supply B",
+      "ok": true,
+      "data": [
+        "护航中",
+        48,
+        "90",
+        "8 / 8",
+        "0 / 2"
+      ]
+    },
+    {
+      "name": "R5 · native focus loss freezes",
+      "ok": true,
+      "data": {
+        "wasHidden": {
+          "hidden": true,
+          "focus": false,
+          "status": "已暂停"
+        },
+        "frozen": [
+          "已暂停",
+          80,
+          "78",
+          "8 / 8",
+          "0 / 2"
+        ],
+        "still": [
+          "已暂停",
+          80,
+          "78",
+          "8 / 8",
+          "0 / 2"
+        ]
+      }
+    },
+    {
+      "name": "R3 · actual supply, distance, 10 cost",
+      "ok": true,
+      "data": [
+        [
+          37,
+          "send",
+          "B",
+          2,
+          4,
+          90,
+          69.91254
+        ]
+      ]
+    },
+    {
+      "name": "R5 · clear movement/fire, no ghost shots after focus",
+      "ok": true,
+      "data": {
+        "interruption": {
+          "tick": 80,
+          "reason": "blur",
+          "before": 17,
+          "after": 0
+        },
+        "fireTicks": [
+          60,
+          70,
+          80
+        ],
+        "lastTick": 146
+      }
+    },
+    {
+      "name": "R5 · real keyboard reset",
+      "ok": true,
+      "data": [
+        "护航中",
+        6,
+        "100",
+        "8 / 8",
+        "0 / 2"
+      ]
+    },
+    {
+      "name": "Real replay controls",
+      "ok": true,
+      "data": [
+        "12 / 4620",
+        "A　瞄准 (76, 360)　最近事件　第 1 步 来袭 E1 › hunt"
+      ]
+    },
+    {
+      "name": "R4 · win replay",
+      "ok": true,
+      "data": [
+        "回放",
+        4620,
+        "12",
+        "8 / 8",
+        "2 / 2"
+      ]
+    },
+    {
+      "name": "Five graded events",
+      "ok": true,
+      "data": [
+        [
+          "R1",
+          960
+        ],
+        [
+          "R2",
+          3824
+        ],
+        [
+          "R3a",
+          113
+        ],
+        [
+          "R3b",
+          25
+        ],
+        [
+          "R4",
+          4620
+        ]
+      ]
+    },
+    {
+      "name": "R4 · failure replay",
+      "ok": true,
+      "data": [
+        "回放",
+        1173,
+        "100",
+        "6 / 8",
+        "0 / 2"
+      ]
+    },
+    {
+      "name": "R4 · unassisted no-input loss and frozen clock",
+      "ok": true,
+      "data": [
+        "任务结束",
+        1173,
+        "100",
+        "5 / 8",
+        "0 / 2"
+      ]
+    },
+    {
+      "name": "No autopilot in normal play",
+      "ok": true,
+      "data": {
+        "tick": 1173,
+        "result": "loss",
+        "reason": "失去两艘货艇",
+        "remaining": 4227,
+        "arrived": 0,
+        "lost": 2,
+        "hull": 5,
+        "power": 100,
+        "kills": 0,
+        "ships": [
+          [
+            "A",
+            "lost",
+            0,
+            0
+          ],
+          [
+            "B",
+            "sea",
+            5,
+            0
+          ],
+          [
+            "C",
+            "lost",
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Menu clears played inputs and interruptions",
+      "ok": true,
+      "data": {
+        "tick": 0,
+        "result": "",
+        "reason": "",
+        "remaining": 5400,
+        "arrived": 0,
+        "lost": 0,
+        "hull": 8,
+        "power": 100,
+        "kills": 0,
+        "ships": [
+          [
+            "A",
+            "sea",
+            5,
+            4
+          ],
+          [
+            "B",
+            "sea",
+            5,
+            2
+          ],
+          [
+            "C",
+            "sea",
+            5,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "name": "No external network requests, errors, or failed loads",
+      "ok": true,
+      "data": {
+        "http": 0,
+        "exceptions": 0,
+        "failed": 0,
+        "errors": 0
+      }
+    }
+  ],
+  "screens": [
+    [
+      "01-start.jpg",
+      "07183d916338bd90bd1eafa2dc1801d8ebf3f7afba2c00c44d54e4239e33dda9",
+      261893
+    ],
+    [
+      "02-lab.jpg",
+      "95c193eb230f512d64e60cfb5a33150e8db6376513e25062bf50d730af64b422",
+      103060
+    ],
+    [
+      "03-supply.jpg",
+      "e30b77b6a63817501ba1f4d5538c9881ab8653d120e928d1e444350fe0a039b3",
+      208993
+    ],
+    [
+      "04-paused.jpg",
+      "56b06f9bee1c2c893e34cdb6b839148ab5fc445645ab7257ae37ec13b761b3e1",
+      107526
+    ],
+    [
+      "05-running.jpg",
+      "6c38c2bef4c455f007b3e0249767f93d4ed9182ff3fccc7e48b35cc9077ba4e0",
+      209908
+    ],
+    [
+      "06-link.jpg",
+      "b2474f1cddf3a0840636eb2a072693aab1e53359ad24fce32eb3425eb2328049",
+      194167
+    ],
+    [
+      "07-recharge.jpg",
+      "605dab2e4f1269b168ca29d17508891df88f3be3a7793dd747ec66b389d27ddb",
+      193816
+    ],
+    [
+      "08-lead.jpg",
+      "8cc2f85e23ddc61be4b621cf6638c0304bf3502892d2f08a401941b62467a157",
+      190724
+    ],
+    [
+      "09-cover.jpg",
+      "b1d5e245b992dc359a71dc525fcff64f9c410b2d070d577d10b3a702610c90fa",
+      182470
+    ],
+    [
+      "10-win.jpg",
+      "d9290a8752dae652cdc09ee7d62e8178dd9af1dca77ce0b8d2a2b0efa6dfdbf5",
+      178285
+    ],
+    [
+      "11-scores.jpg",
+      "982ad13372bf282fdc67ca607c2963a80e3185de7b4ef0db5b9fdb5f86b5bcae",
+      121606
+    ],
+    [
+      "12-cover-control.jpg",
+      "4e7612108099fed56e302324f15f220c7f0e6ee1c8c610c60d2a3da7248e69a0",
+      193877
+    ],
+    [
+      "13-loss.jpg",
+      "478259bed5b137044376fe846f0a412159c399aad80a588253625072045b1aff",
+      108158
+    ]
+  ],
+  "version": "Chrome/159.0.8154.112",
+  "uaFamily": [
+    "HeadlessChrome/159.0.0.0"
+  ],
+  "pass": true
+}

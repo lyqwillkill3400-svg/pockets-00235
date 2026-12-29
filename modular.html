@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="color-scheme" content="dark"><title>护航到天亮 · First Light</title>
+<link rel="stylesheet" href="./src/rules.css"></head>
+<body>
+<main>
+<header>
+ <div class="brand">
+  <svg width="40" height="40" viewBox="0 0 42 42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5">
+    <path d="M21 3 39 13V29L21 39 3 29V13Z"/><path d="m10 23 11-12 11 12-11-5z" fill="currentColor"/><path d="m12 28 9-4 9 4"/>
+  </svg>
+  <div><b>护航到天亮</b><small>FIRST LIGHT</small></div>
+ </div>
+ <div id="stateLabel" class="mode"><i></i><span id="stateText">航前准备</span></div>
+ <nav aria-label="任务工具">
+  <button id="manual"><svg viewBox="0 0 20 20"><path d="M3 3h5l2 2 2-2h5v13h-5l-2 1-2-1H3ZM10 5v12"/></svg>指南</button>
+  <button id="checks"><svg viewBox="0 0 20 20"><path d="M10 2 17 5v5q0 5-7 8-7-3-7-8V5Z"/><path d="m6.7 10 2.1 2.1 4.3-4.4"/></svg>校验</button>
+  <button id="tapes"><svg viewBox="0 0 20 20"><path d="M4 6A7 7 0 1 1 3 12M3 2v5h5"/><path d="m9 8 4 2-4 2Z"/></svg>回放</button>
+  <button id="pause" hidden>暂停</button>
+ </nav>
+</header>
+<section class="stage" id="stage" aria-label="俯视航道">
+ <canvas id="ocean" width="1280" height="720" aria-label="Three.js 正交海面"></canvas>
+ <canvas id="overlay" width="1280" height="720" aria-label="航线、瞄准与战况"></canvas>
+ <div id="readout" hidden>
+   <div class="goal">离港 <strong id="goal">0 / 2</strong> <span id="fallen"></span></div>
+   <div id="banner"></div>
+   <div class="clock"><b id="time">01:30</b><span id="alarm">航窗</span></div>
+ </div>
+ <div id="welcome" class="curtain">
+  <div class="copy">
+    <div class="kicker"><span></span> 潮汐港　/　逆向通航</div>
+    <h1>护航到天亮</h1>
+    <div class="sub">F I R S T　L I G H T</div>
+    <p>天亮之前，带至少 <b>2 艘货艇</b> 穿过封锁。<br>贴近友艇为它补盾，或把电量留给下一枪。</p>
+    <button class="primary" id="start">开始护航 <kbd>Enter ↵</kbd></button>
+    <p class="fine">单人任务　 /　键盘与鼠标　 /　90 秒</p>
+  </div>
+ </div>
+ <div id="hold" class="curtain" hidden>
+  <div class="copy">
+   <div class="kicker" id="holdType"></div>
+   <h2 id="holdTitle"></h2><p id="holdDesc"></p><div class="actions" id="holdActions"></div>
+  </div>
+ </div>
+ <div id="issue" role="alert" hidden></div>
+</section>
+<section id="transport" aria-label="回放控制" hidden>
+ <div class="playrow">
+  <strong id="tapeName"></strong>
+  <button id="back" aria-label="退一步" title="退一步">−1</button>
+  <button id="play">播放</button>
+  <button id="step" aria-label="进一步" title="进一步">+1</button>
+  <input id="seek" aria-label="定位模拟步" type="range" value="0" min="0" step="1" max="4620">
+  <output id="tick">0 / 4620</output>
+  <button id="next">下一事件</button><button id="tapeScore">评分与导出</button><button id="leave">退出</button>
+ </div>
+ <div id="transportNote"></div>
+</section>
+<section class="dash" aria-label="船队监测" hidden id="dash">
+  <div class="meter">
+    <div><b>电池</b><output id="power">100</output><span id="powerHint"></span></div>
+    <div id="battery" class="segments"></div>
+  </div>
+  <div class="meter hull"><div><b>艇体</b><output id="hp">8 / 8</output></div><div id="heart" class="segments"></div></div>
+  <div id="ships"></div>
+</section>
+<footer>
+ <span><kbd>W A S D</kbd> 驾驶</span><span><kbd>左键</kbd> 瞄准射击</span><span><kbd>空格</kbd> 近距补盾</span><span><kbd>松开两键</kbd> 回充</span><span><kbd>Esc</kbd> 暂停</span>
+</footer>
+</main>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+ <div class="sheetTop"><h2 id="sheetTitle"></h2><button id="close" aria-label="关闭窗口">关闭 ×</button></div>
+ <div id="contents"></div>
+</dialog>
+<noscript>需要启用 JavaScript。请在桌面 Chrome 或 Edge 打开。</noscript>
+<script src="./three.min.js"></script>
+<script src="./src/data.js"></script>
+<script src="./src/sim.js"></script>
+<script src="./src/tapes.js"></script>
+<script src="./src/models.js"></script>
+<script src="./src/sea.js"></script>
+<script src="./src/display.js"></script>
+<script src="./src/lab.js"></script>
+<script src="./src/main.js"></script>
+</body></html>
